@@ -1,0 +1,19 @@
+Asset ID,Asset,Type,Location,Owner,Sensitivity C/I/A,Protection
+A-S-01,Patient portal service,Web service,Head-office lab VM,S,Medium/High/High,Hardened listener; synthetic data; HTTPS planned
+A-S-02,Portal private key,Cryptographic key,Server key directory,S,High/High/High,Local P-256 key; key directory 0700; private key ignored
+A-S-03,Portal TLS certificate,Public certificate,TLS certificate store,S,Low/High/High,CA-issued certificate; signed chain
+A-S-04,Branch device private key,Cryptographic key,Branch-01 lab VM,S,High/High/High,Local P-256 key; key directory 0700
+A-S-05,Branch client certificate,Public certificate,Branch certificate store,S,Low/High/High,EKU restricted to clientAuth
+A-S-06,Upload API service,Application service,Head-office lab VM,A Day 1; S after handover,Medium/High/High,mTLS and authorization checks
+A-S-07,Synthetic patient records,Personal-data fixture,Lab database,A Day 1; S after handover,High/High/Medium,No real identifiers; restricted database
+A-S-08,Upload database,Database,Head-office lab VM,A Day 1; S after handover,High/High/High,Local only; backups sanitized
+A-S-09,Rejected-connection logs,Log data,Lab log directory,S,Medium/High/High,No private keys; reason and timestamp
+A-S-10,Expiry monitoring state,Monitoring data,Lab monitor,S,Low/High/Medium,Local scheduling state
+A-S-11,Issuing CA database,PKI database,Issuing-CA VM,R,High/High/High,Restricted CA operator; protected backup
+A-S-12,Issuing CA private key,Cryptographic key,Issuing-CA VM,R,High/High/High,ECDSA P-384; HSM/TPM target
+A-S-13,Offline root private key,Cryptographic key,Disconnected root VM,R,High/High/High,Offline; access controlled
+A-S-14,CRL revocation data,Revocation data,Internal distribution point,R/S,Low/High/High,CRL signature verification
+A-S-15,Document-signing key,Cryptographic key,Report-signing environment,A,High/High/High,RSA-3072; never in Git
+A-S-16,Generated PDF reports,Reports,Lab report server,A,High/High/High,Cryptographic signature; synthetic content
+A-S-17,Portal source and configuration,Software/Configuration,Git repository,S,Medium/High/High,PR review; secret scanning
+A-S-18,Lab host list and DNS/hosts entries,Configuration,Integration host,S,Medium/Medium/Medium,.test names only

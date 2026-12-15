@@ -1,0 +1,16 @@
+# Secrets and runtime state
+**/*.key
+**/*.pem
+**/passphrases*
+**/*.srl
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+**/__pycache__/
+.env
+.venv/
+
+# CA databases and private evidence
+pki/private/
+deployment/services/keys/
+evidence/S/private/
