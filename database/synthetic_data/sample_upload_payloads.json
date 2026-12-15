@@ -1,0 +1,37 @@
+{
+  "valid_new_upload": {
+    "report_id": "REP-101",
+    "patient_id": "SYN-001",
+    "results": [
+      {"test": "Hemoglobin", "value": "13.4", "unit": "g/dL"},
+      {"test": "WBC Count", "value": "7.1", "unit": "x10^9/L"}
+    ]
+  },
+  "invalid_client_supplied_branch": {
+    "report_id": "REP-102",
+    "patient_id": "SYN-002",
+    "branch_id": "branch-01",
+    "results": [
+      {"test": "HbA1c", "value": "5.5", "unit": "%"}
+    ]
+  },
+  "invalid_empty_results": {
+    "report_id": "REP-103",
+    "patient_id": "SYN-003",
+    "results": []
+  },
+  "invalid_non_string_value": {
+    "report_id": "REP-104",
+    "patient_id": "SYN-004",
+    "results": [
+      {"test": "TSH", "value": 2.1, "unit": "mIU/L"}
+    ]
+  },
+  "duplicate_seeded_report": {
+    "report_id": "REP-001",
+    "patient_id": "SYN-001",
+    "results": [
+      {"test": "Hemoglobin", "value": "12.9", "unit": "g/dL"}
+    ]
+  }
+}
