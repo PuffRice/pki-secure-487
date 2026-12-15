@@ -24,6 +24,7 @@ DATABASE_DIR = REPO_ROOT / "database"
 if str(DATABASE_DIR) not in sys.path:
     sys.path.insert(0, str(DATABASE_DIR))
 
+# pyrefly: ignore[missing-import]
 from db import (  # noqa: E402
     DEFAULT_DB_PATH,
     DuplicateReportError,
