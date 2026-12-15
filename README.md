@@ -1,0 +1,38 @@
+# Dhrubotara Diagnostics
+
+CSE487 lab for PKI, branch uploads, patient access and signed reports. This initial scaffold defines where to work and how to integrate. See the [task plan](final-task-plan.md) for milestones and test assignments.
+
+## Where to work
+
+R maintains the stable release on `main` and integrates pull requests on `develop`.
+
+| Owner | Branch | Paths |
+|---|---|---|
+| R | `feature/pki-lifecycle` | `pki/`, `lifecycle/`, `approval-workflow/`, `deployment/pki/`, `contracts/`, `.github/`, root files and `docs/final/` |
+| R | `feature/transparency` | `transparency/` |
+| A | `feature/signing-analysis` | `report-signing/`, `deployment/signing/`, Day 1 API and database |
+| S | `feature/secure-services` | `portal/`, `tls/`, `monitoring/`, `deployment/services/`, API and database after handover |
+| S | `feature/post-quantum` | `post-quantum/` |
+
+Each member owns their letter under `tests/`, `evidence/`, `docs/` and `presentation/`. Keep dependency manifests with each module. Replace empty directory markers as files arrive.
+
+## First checkout and daily integration
+
+From a clone, substitute your branch for the example below. Use `git switch feature/secure-services` if it already exists locally.
+
+```sh
+git fetch origin
+git switch --track origin/feature/secure-services
+git merge origin/develop
+```
+
+1. Review the [integration contracts](contracts/README.md). Record team decisions in the PR and ask R to update shared files.
+2. At midday and end of day, commit owned changes, fetch origin and merge `origin/develop` into your branch. Resolve conflicts with the owner. Never force-push shared branches.
+3. Check `git diff --cached` before each commit. Push with `git push origin HEAD` and open a PR targeting **develop**. Include task IDs, setup commands, checks run, evidence IDs and unresolved issues. R reviews and merges.
+4. On Day 1 A includes schema setup, synthetic fixtures and an upload example in the handover PR. After R merges it, S syncs and takes exclusive ownership of `upload-api/` and `database/`. A retains signing. S calls the signing interface without editing A’s module.
+
+## Lab records
+
+Use synthetic data and isolated lab hosts only. Keep private keys, credentials, live CA state, raw captures and confidential Form C outside Git. Review file contents even when Git allows the extension.
+
+Save sanitized evidence under your letter with unique IDs such as `E-R-01`. Record the SHA-256 digest, path, observed result and test ID in your test register. Preserve failed runs and retests. Maintain individual build, resource, contribution and reflection logs and declare AI assistance in Form B.
