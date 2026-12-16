@@ -41,3 +41,5 @@ deployment/services/keys/
 *.csr.tmp
 *.old
 ca-state/
+
+pki/.publish.*/

@@ -1,0 +1,39 @@
+subject=C=BD, O=Dhrubotara Diagnostics Lab, CN=Dhrubotara Lab Offline Root CA
+issuer=C=BD, O=Dhrubotara Diagnostics Lab, CN=Dhrubotara Lab Offline Root CA
+serial=6B412D42EC7D8DF717336AAEE950347998C1F28F
+notBefore=Dec 16 04:09:03 2026 GMT
+notAfter=Dec 15 04:09:03 2031 GMT
+sha256 Fingerprint=D9:42:F6:4E:BD:37:43:80:0B:28:1F:E5:C8:1E:E3:4B:28:FE:40:13:E2:7B:71:45:15:5B:38:C5:13:2D:DE:69
+X509v3 Basic Constraints: critical
+    CA:TRUE, pathlen:1
+X509v3 Key Usage: critical
+    Certificate Sign, CRL Sign
+        Signature Algorithm: ecdsa-with-SHA384
+                ASN1 OID: secp384r1
+    Signature Algorithm: ecdsa-with-SHA384
+CA EKU must be absent
+subject=C=BD, O=Dhrubotara Diagnostics Lab, CN=Dhrubotara Lab Issuing CA
+issuer=C=BD, O=Dhrubotara Diagnostics Lab, CN=Dhrubotara Lab Offline Root CA
+serial=1000
+notBefore=Dec 16 04:09:03 2026 GMT
+notAfter=Dec 15 04:09:03 2028 GMT
+sha256 Fingerprint=0F:E1:B8:6B:DF:54:7C:85:B9:BB:93:43:78:92:1E:60:51:EB:21:A3:13:57:E6:59:68:6F:22:00:31:11:C7:68
+X509v3 Basic Constraints: critical
+    CA:TRUE, pathlen:0
+X509v3 Key Usage: critical
+    Certificate Sign, CRL Sign
+        Signature Algorithm: ecdsa-with-SHA384
+                ASN1 OID: secp384r1
+    Signature Algorithm: ecdsa-with-SHA384
+CA EKU must be absent
+root.crt: OK
+Chain:
+depth=0: C=BD, O=Dhrubotara Diagnostics Lab, CN=Dhrubotara Lab Offline Root CA
+issuing.crt: OK
+Chain:
+depth=0: C=BD, O=Dhrubotara Diagnostics Lab, CN=Dhrubotara Lab Issuing CA (untrusted)
+depth=1: C=BD, O=Dhrubotara Diagnostics Lab, CN=Dhrubotara Lab Offline Root CA
+C=BD, O=Dhrubotara Diagnostics Lab, CN=Dhrubotara Lab Issuing CA
+error 20 at 0 depth lookup: unable to get local issuer certificate
+error issuing.crt: verification failed
+Issuer rejected without trust anchor as expected

@@ -1,6 +1,6 @@
 # Day 1 integration contracts
 
-R maintains these interfaces. The examples below are proposals for parallel development pending the joint D1-R01 decisions. Record approved changes here before integration.
+R maintains these interfaces. See [Day 1 decisions](../docs/R/decisions.md) and the [certificate policy](../docs/R/certificate-policy.md). The authoritative host is R’s separate integration PC.
 
 ## Environment
 
@@ -38,3 +38,5 @@ Require nonempty string IDs and at least one result with string fields as shown.
 A documents the chosen invocation and dependencies in `report-signing/`. S supplies the stored report JSON above to the generator. The signer consumes the resulting PDF and returns a separate signed PDF for the portal. Use the report ID to correlate artifacts. Keep key access inside the signer.
 
 The verifier consumes the signed PDF, public chain and revocation data. Return a status of `valid`, `invalid` or `indeterminate` with a reason. Only publish verified output. Preserve the original on failure and report the error to the caller. Confirm signer identity, timestamp policy and unavailable revocation behavior during D1-A07.
+
+The existing `pki/requests/` files from S are public Day 1 requests for review. S must generate a separate API request and refresh all identities on the authoritative lab machines. Follow [CSR instructions](../deployment/pki/README.md). A uses an organization signer and a lab timestamp authority. A owns TSA details. S must enforce the 15-minute revocation limit before accepting uploads. Keep the API’s simulated header mode restricted to local scaffolding.
