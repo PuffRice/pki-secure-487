@@ -33,3 +33,11 @@ runtime/
 __pycache__/
 node_modules/
 .DS_Store
+**/passphrases*
+deployment/services/keys/
+*.p8
+*.pkcs8
+*.keybag
+*.csr.tmp
+*.old
+ca-state/

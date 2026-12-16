@@ -1,0 +1,37 @@
+[
+  {
+    "branch_id": "branch-01",
+    "branch_name": "Dhrubotara Dhanmondi Collection Center",
+    "cert_cn": "branch-01.dhrubotara.test",
+    "city": "Dhaka",
+    "status": "active"
+  },
+  {
+    "branch_id": "branch-02",
+    "branch_name": "Dhrubotara Agrabad Diagnostic Branch",
+    "cert_cn": "branch-02.dhrubotara.test",
+    "city": "Chattogram",
+    "status": "active"
+  },
+  {
+    "branch_id": "branch-03",
+    "branch_name": "Dhrubotara Zindabazar Diagnostic Branch",
+    "cert_cn": "branch-03.dhrubotara.test",
+    "city": "Sylhet",
+    "status": "active"
+  },
+  {
+    "branch_id": "branch-04",
+    "branch_name": "Dhrubotara Shaheb Bazar Collection Center",
+    "cert_cn": "branch-04.dhrubotara.test",
+    "city": "Rajshahi",
+    "status": "active"
+  },
+  {
+    "branch_id": "branch-99",
+    "branch_name": "Dhrubotara Decommissioned Test Branch",
+    "cert_cn": "branch-99.dhrubotara.test",
+    "city": "Dhaka",
+    "status": "suspended"
+  }
+]

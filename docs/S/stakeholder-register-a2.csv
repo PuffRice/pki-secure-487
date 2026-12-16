@@ -1,0 +1,11 @@
+Stakeholder,Needs,Conflicts with,How the design addresses it
+Patients,Privacy easy phone access confidence in reports,Doctors convenience vs verification,mTLS upload confidentiality and visible standard PDF verification method
+Referring doctors,Fast reports simple report verification,Security team extra verification steps,No extra login for doctors; separate one-page verification guide
+Pathologists,Fast signing assurance against misuse,Management uptime vs strict approvals,Per-report organizational signing identity and revocation procedure
+Front-desk staff,Simple uploads clear errors,IT security strict certificates,Advance expiry warnings clear rejection reason and recovery instructions
+Branch staff,Uploads that work across unreliable links,IT security revocation enforcement,Documented retry queue and fail-closed/fail-open decision
+IT officers,Renewability recovery clear procedures,Availability vs rapid revocation,Automated inventory and documented 2 a.m. renewal/compromise process
+Management and owners,Low cost reputation and continuity,Security controls vs cost and uptime,Private lab CA; residual-risk register and staged remediation
+Corporate clients and employers,Reliable verified reports,Privacy vs contractual evidence,Report verification and minimal disclosure
+Regulators and law enforcement,Compliance and evidence,Privacy vs lawful access,Defined log retention authorization and lawful-request workflow
+Internet and hosting providers,Clear responsibilities and secure transport,Vendor convenience vs private CA trust,Documented responsibility and private trust-store boundaries
