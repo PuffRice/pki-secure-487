@@ -1,0 +1,9 @@
+Evidence ID,Type,File or action,SHA-256,Status,Requirement,Notes
+E-S-D1-01,File,README.md,217953e5f4c965db4920cac0554e0b879a8456d0cf6bc9c9b67ada0342183553,Complete,CR16,Repository and run instructions
+E-S-D1-02,File,portal/server.py,d3686e3979365de91c4d1481eccf40af36300fb964021ce002d6946be1501dfe,Complete,CR5,Minimal synthetic portal
+E-S-D1-03,File,portal/templates/index.html,34dcd43a742d95274264575553f3a86d5215a7e6d5034ecc7f11ac45a4e8c6c1,Complete,CR5,Portal user interface
+E-S-D1-04,File,docs/S/asset-inventory-a1.csv,1b8a7fd27ee0750342f53d4ab6eacc06e823a90667ec77d7370c9c1e64acc2f5,Complete,CR1,18 assets
+E-S-D1-05,File,docs/S/stakeholder-register-a2.csv,025a8fa7068f727bbe5b4543be9c31276349d79a0254fd8f37ece9d8d55b1ac3,Complete,CR2,10 groups and named conflicts
+E-S-D1-06,File,docs/S/attack-trees.md,005cfb44b438c5bb668eaa3260871082807f712d8a84a4ce1866d85c6ab8d5ea,Complete,CR3,Two required attack trees
+E-S-D1-07,CSR,pki/requests/server-portal.csr,d5e4aad64394948286612fd4e3d300cd0745fce56136550fdef61f1d958cdc5a,Complete,CR4/CR9,P-256 serverAuth CSR
+E-S-D1-08,CSR,pki/requests/branch-01.csr,d572894ec556c008182c9719132aa4cc9e70a540a8385762bd03b3d86e89a869,Complete,CR4/CR9,P-256 clientAuth CSR

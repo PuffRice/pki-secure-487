@@ -36,3 +36,23 @@ git merge origin/develop
 Use synthetic data and isolated lab hosts only. Keep private keys, credentials, live CA state, raw captures and confidential Form C outside Git. Review file contents even when Git allows the extension.
 
 Save sanitized evidence under your letter with unique IDs such as `E-R-01`. Record the SHA-256 digest, path, observed result and test ID in your test register. Preserve failed runs and retests. Maintain individual build, resource, contribution and reflection logs and declare AI assistance in Form B.
+
+## Day 1 integration
+
+See [R’s decision record](docs/R/decisions.md), [certificate policy](docs/R/certificate-policy.md),
+[CA setup](deployment/pki/README.md) and [API handover](upload-api/HANDOVER.md).
+The lab uses synthetic records and isolated networking. The current HTTP endpoints
+are scaffolds. Keep them on loopback until TLS and branch authentication are ready.
+
+Run these commands in a fresh checkout with Python 3.12+ for the Day 1 portal and API checks.
+
+```sh
+python3 scripts/setup_lab.py
+python3 -m unittest discover -s tests/S -v
+python3 -m unittest discover -s tests/A -v
+python3 portal/server.py --host 127.0.0.1 --port 8080
+```
+
+Open http://127.0.0.1:8080/ inside the lab. See [S’s build log](docs/S/build-log.md)
+for the inventory, stakeholder and attack-tree work. S’s evidence register hashes the
+original README at commit 9fa9d95. Use that revision when checking its first entry.

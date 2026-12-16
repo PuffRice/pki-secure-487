@@ -1,0 +1,15 @@
+Evidence ID,Path,SHA-256,Scope
+E-R-01,evidence/R/rehearsal/vm.txt,d4fa64b42bbf9ba844ce63f286d07d5f8500cae052add06a2db92a294ffe3dca,Disposable rehearsal only
+E-R-02,evidence/R/rehearsal/issuing.csr,85d06817b414c0a40485e26ec5fc0217f793e7a89373032d8411437a07ac3189,Disposable rehearsal only
+E-R-03,evidence/R/rehearsal/root.crt,6952df4b01fcab4aeb84b30830c8433faf9256dad829eb3f4db8164e44278bea,Disposable rehearsal only
+E-R-04,evidence/R/rehearsal/issuing.crt,a25098984f18c059c039ec3d084b3a55eea4dfccc0cb8a8b9e4c18d1a81b7b04,Disposable rehearsal only
+E-R-05,evidence/R/rehearsal/chain.crt,cf50a46812e945cf5d6c2559e77868a589c73d299530ef27ddc0ffd5d4dc3f7c,Disposable rehearsal only
+E-R-06,evidence/R/rehearsal/verify.txt,24ec3622a3054004189603a8a5e873e850dbcd11363b9e9e2ce60842b0ce5f6c,Disposable rehearsal only
+E-R-07,pki/ca.cnf,f5181078134393d50d2f97ed445ffab0c4171db58479ccb891e2c795a9849080,Day 1 configuration or record
+E-R-08,pki/day1.sh,b633b01e84dc2931bae0f971f79326d69ad1a5b0762ed77d63d552f886486f47,Day 1 configuration or record
+E-R-09,pki/publish.sh,d5eecef94fdb869a72f87adaee196a8efafd7cb79c560089d6b2ae8bd8bd3c8c,Day 1 configuration or record
+E-R-10,tests/R/check-chain.sh,cf2dd854c62fc09ccb19dcb2b630f88683cd36e53774f3f94c26c03677ce36c3,Day 1 configuration or record
+E-R-11,docs/R/certificate-policy.md,2c1346a5a333bcb04db4eb3e155bac897a055178ffafed163a32dda7cc41b8dc,Day 1 configuration or record
+E-R-12,docs/R/decisions.md,d2a5f5334ed3b35b3df1fc0d19c7c8242651d9f9a0ae6876174ba5528a0d94d9,Day 1 configuration or record
+E-R-13,docs/R/build-log.md,8f01688185b2aed903a9cbad7382c687bea88243572901b5d6c3b3ce5d00a24c,Day 1 configuration or record
+E-R-14,deployment/pki/README.md,3793a701a86d59e77b1a22691858cccb5aab157f1fd62bb0e3c824220caabbac,Day 1 configuration or record

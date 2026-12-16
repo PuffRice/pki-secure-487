@@ -1,0 +1,137 @@
+[
+  {
+    "patient_id": "SYN-001",
+    "full_name": "Amina Rahman (Synthetic)",
+    "date_of_birth": "1992-04-14",
+    "sex": "F",
+    "phone_synthetic": "01000-000001",
+    "email_synthetic": "syn-001@patients.dhrubotara.test",
+    "registered_branch_id": "branch-01"
+  },
+  {
+    "patient_id": "SYN-002",
+    "full_name": "Tariqul Islam (Synthetic)",
+    "date_of_birth": "1985-11-02",
+    "sex": "M",
+    "phone_synthetic": "01000-000002",
+    "email_synthetic": "syn-002@patients.dhrubotara.test",
+    "registered_branch_id": "branch-01"
+  },
+  {
+    "patient_id": "SYN-003",
+    "full_name": "Nusrat Jahan (Synthetic)",
+    "date_of_birth": "1998-07-21",
+    "sex": "F",
+    "phone_synthetic": "01000-000003",
+    "email_synthetic": "syn-003@patients.dhrubotara.test",
+    "registered_branch_id": "branch-02"
+  },
+  {
+    "patient_id": "SYN-004",
+    "full_name": "Kamrul Hasan (Synthetic)",
+    "date_of_birth": "1974-01-30",
+    "sex": "M",
+    "phone_synthetic": "01000-000004",
+    "email_synthetic": "syn-004@patients.dhrubotara.test",
+    "registered_branch_id": "branch-02"
+  },
+  {
+    "patient_id": "SYN-005",
+    "full_name": "Farzana Akter (Synthetic)",
+    "date_of_birth": "1989-09-10",
+    "sex": "F",
+    "phone_synthetic": "01000-000005",
+    "email_synthetic": "syn-005@patients.dhrubotara.test",
+    "registered_branch_id": "branch-03"
+  },
+  {
+    "patient_id": "SYN-006",
+    "full_name": "Mahmudul Karim (Synthetic)",
+    "date_of_birth": "1968-05-19",
+    "sex": "M",
+    "phone_synthetic": "01000-000006",
+    "email_synthetic": "syn-006@patients.dhrubotara.test",
+    "registered_branch_id": "branch-03"
+  },
+  {
+    "patient_id": "SYN-007",
+    "full_name": "Sadia Chowdhury (Synthetic)",
+    "date_of_birth": "2001-03-08",
+    "sex": "F",
+    "phone_synthetic": "01000-000007",
+    "email_synthetic": "syn-007@patients.dhrubotara.test",
+    "registered_branch_id": "branch-04"
+  },
+  {
+    "patient_id": "SYN-008",
+    "full_name": "Rezaul Haque (Synthetic)",
+    "date_of_birth": "1979-12-25",
+    "sex": "M",
+    "phone_synthetic": "01000-000008",
+    "email_synthetic": "syn-008@patients.dhrubotara.test",
+    "registered_branch_id": "branch-04"
+  },
+  {
+    "patient_id": "SYN-009",
+    "full_name": "Maliha Sultana (Synthetic)",
+    "date_of_birth": "1995-06-17",
+    "sex": "F",
+    "phone_synthetic": "01000-000009",
+    "email_synthetic": "syn-009@patients.dhrubotara.test",
+    "registered_branch_id": "branch-01"
+  },
+  {
+    "patient_id": "SYN-010",
+    "full_name": "Ashfaqul Alam (Synthetic)",
+    "date_of_birth": "1982-02-11",
+    "sex": "M",
+    "phone_synthetic": "01000-000010",
+    "email_synthetic": "syn-010@patients.dhrubotara.test",
+    "registered_branch_id": "branch-02"
+  },
+  {
+    "patient_id": "SYN-011",
+    "full_name": "Tasnim Kabir (Synthetic)",
+    "date_of_birth": "1990-10-03",
+    "sex": "F",
+    "phone_synthetic": "01000-000011",
+    "email_synthetic": "syn-011@patients.dhrubotara.test",
+    "registered_branch_id": "branch-03"
+  },
+  {
+    "patient_id": "SYN-012",
+    "full_name": "Nafis Uddin (Synthetic)",
+    "date_of_birth": "1964-08-29",
+    "sex": "M",
+    "phone_synthetic": "01000-000012",
+    "email_synthetic": "syn-012@patients.dhrubotara.test",
+    "registered_branch_id": "branch-04"
+  },
+  {
+    "patient_id": "SYN-013",
+    "full_name": "Shabnam Parveen (Synthetic)",
+    "date_of_birth": "1987-01-16",
+    "sex": "F",
+    "phone_synthetic": "01000-000013",
+    "email_synthetic": "syn-013@patients.dhrubotara.test",
+    "registered_branch_id": "branch-01"
+  },
+  {
+    "patient_id": "SYN-014",
+    "full_name": "Imran Hossain (Synthetic)",
+    "date_of_birth": "1993-05-05",
+    "sex": "M",
+    "phone_synthetic": "01000-000014",
+    "email_synthetic": "syn-014@patients.dhrubotara.test",
+    "registered_branch_id": "branch-02"
+  },
+  {
+    "patient_id": "SYN-015",
+    "full_name": "Roksana Begum (Synthetic)",
+    "date_of_birth": "1971-09-22",
+    "sex": "F",
+    "phone_synthetic": "01000-000015",
+    "email_synthetic": "syn-015@patients.dhrubotara.test",
+    "registered_branch_id": "branch-03"
+  }
+]

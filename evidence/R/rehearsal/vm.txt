@@ -1,0 +1,51 @@
+BOOT request 2026-12-16T04:08:59Z
+85d06817b414c0a40485e26ec5fc0217f793e7a89373032d8411437a07ac3189  public/issuing.csr
+mkdir: can't create directory '/home/ca-state': File exists
+Existing CA state. Stop and review before any retry.
+Repeat initialization refused
+Mode 700 /home/ca-state/private
+Mode 600 /home/ca-state/private/ca.key
+Encrypted key confirmed
+mkdir: can't create directory '/home/ca-state': File exists
+Existing CA state. Stop and review before any retry.
+SUCCESS request 2026-12-16T04:08:59Z
+STOP
+[    1.458111] reboot: Power down
+BOOT root 2026-12-16T04:09:03Z
+CSR hash differs from approved request
+Mismatched approval hash refused
+Using configuration from /opt/project/pki/ca.cnf
+Check that the request matches the signature
+Signature ok
+The Subject's Distinguished Name is as follows
+countryName           :PRINTABLE:'BD'
+organizationName      :ASN.1 12:'Dhrubotara Diagnostics Lab'
+commonName            :ASN.1 12:'Dhrubotara Lab Issuing CA'
+Certificate is to be certified until Dec 15 04:09:03 2028 GMT (730 days)
+
+Write out database with 1 new entries
+Database updated
+public/issuing.crt: OK
+6952df4b01fcab4aeb84b30830c8433faf9256dad829eb3f4db8164e44278bea  public/root.crt
+a25098984f18c059c039ec3d084b3a55eea4dfccc0cb8a8b9e4c18d1a81b7b04  public/issuing.crt
+Mode 700 /home/ca-state/private
+Mode 600 /home/ca-state/private/ca.key
+Encrypted key confirmed
+mkdir: can't create directory '/home/ca-state': File exists
+Existing CA state. Stop and review before any retry.
+SUCCESS root 2026-12-16T04:09:03Z
+STOP
+[    1.255129] reboot: Power down
+BOOT install 2026-12-16T04:09:07Z
+Root hash mismatch
+Wrong root pin refused
+incoming-issuer.crt: OK
+cf50a46812e945cf5d6c2559e77868a589c73d299530ef27ddc0ffd5d4dc3f7c  public/chain.crt
+a25098984f18c059c039ec3d084b3a55eea4dfccc0cb8a8b9e4c18d1a81b7b04  public/issuing.crt
+6952df4b01fcab4aeb84b30830c8433faf9256dad829eb3f4db8164e44278bea  public/root.crt
+Mode 700 /home/ca-state/private
+Mode 600 /home/ca-state/private/ca.key
+Encrypted key confirmed
+SUCCESS install 2026-12-16T04:09:07Z
+STOP
+[    1.884361] reboot: Power down

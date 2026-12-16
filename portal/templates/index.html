@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dhrubotara Lab Patient Portal</title>
+  <style>
+    body { max-width: 760px; margin: 3rem auto; font-family: system-ui, sans-serif; color: #19324d; }
+    main { border: 1px solid #bfd0df; border-radius: 12px; padding: 2rem; }
+    .notice { background: #fff4d6; border-left: 4px solid #d49a20; padding: 1rem; }
+    label, input, button { display: block; margin-top: 0.75rem; }
+    input { width: 100%; max-width: 28rem; padding: 0.6rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Dhrubotara Diagnostics — Lab Portal</h1>
+    <p class="notice"><strong>Synthetic lab only.</strong> No real patient data or live Dhrubotara systems.</p>
+    <form method="post" action="/verify">
+      <label for="report_id">Synthetic report ID</label>
+      <input id="report_id" name="report_id" autocomplete="off" placeholder="e.g. SYN-001">
+      <button type="submit">Check report verification</button>
+    </form>
+  </main>
+</body>
+</html>
