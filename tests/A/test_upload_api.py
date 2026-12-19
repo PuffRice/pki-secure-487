@@ -16,7 +16,9 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "database"))
 sys.path.insert(0, str(REPO_ROOT / "upload-api"))
 
+# pyrefly: ignore[missing-import]
 from db import get_connection, init_db, load_synthetic_fixtures  # noqa: E402
+# pyrefly: ignore[missing-import]
 from server import create_server  # noqa: E402
 
 

@@ -1,0 +1,78 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 1913 >>
+stream
+0.10 0.25 0.45 rg 40 735 532 55 re f
+1 1 1 rg
+BT /F2 16 Tf 55 766 Td (DHRUBOTARA DIAGNOSTICS) Tj ET
+BT /F1 10 Tf 55 748 Td (Official Laboratory Diagnostic Report \(Isolated PKI Lab Prototype\)) Tj ET
+0.98 0.92 0.80 rg 40 708 532 22 re f
+0.55 0.20 0.00 rg
+BT /F2 8 Tf 55 715 Td (NOTICE: SYNTHETIC DATA ONLY ? GENERATED FOR CSE487 PKI LAB TESTING ? NOT FOR CLINICAL USE) Tj ET
+0.10 0.10 0.10 rg
+0.60 0.60 0.60 RG
+BT /F2 11 Tf 45 684 Td (Report ID:   REP-003) Tj ET
+BT /F1 10 Tf 320 684 Td (Branch Source: branch-02) Tj ET
+BT /F1 10 Tf 45 666 Td (Patient ID:  SYN-003) Tj ET
+BT /F1 10 Tf 320 666 Td (Generated:     2026-12-19 09:08:45 UTC) Tj ET
+BT /F1 10 Tf 45 648 Td (Patient:     Nusrat Jahan \(Synthetic\)) Tj ET
+BT /F1 10 Tf 320 648 Td (DOB / Sex:     1998-07-21 / F) Tj ET
+1.00 w 40 634 m 572 634 l S
+0.92 0.94 0.97 rg 40 604 532 20 re f
+0.10 0.10 0.10 rg
+BT /F2 10 Tf 48 610 Td (Diagnostic Test) Tj ET
+BT /F2 10 Tf 275 610 Td (Result) Tj ET
+BT /F2 10 Tf 355 610 Td (Unit) Tj ET
+BT /F2 10 Tf 450 610 Td (Reference Range) Tj ET
+0.75 w 40 600 m 572 600 l S
+BT /F1 10 Tf 48 580 Td (TSH) Tj ET
+BT /F2 10 Tf 275 580 Td (2.1) Tj ET
+BT /F1 10 Tf 355 580 Td (mIU/L) Tj ET
+BT /F1 10 Tf 450 580 Td (0.4-4.0) Tj ET
+0.30 w 40 574 m 572 574 l S
+BT /F1 10 Tf 48 560 Td (Free T4) Tj ET
+BT /F2 10 Tf 275 560 Td (1.2) Tj ET
+BT /F1 10 Tf 355 560 Td (ng/dL) Tj ET
+BT /F1 10 Tf 450 560 Td (0.8-1.8) Tj ET
+0.30 w 40 554 m 572 554 l S
+0.80 w 40 108 m 572 108 l S
+BT /F2 9 Tf 45 92 Td (Document Integrity & Verification Notice \(CR8\)) Tj ET
+BT /F1 8 Tf 45 78 Td (Canonical Report Payload SHA-256: 2f86da49f7ade59c4ff66d05ddc1d55905e54c4a46b643ddb0699379d0332027) Tj ET
+BT /F1 8 Tf 45 65 Td (Verify this PDF's digital signature against Dhrubotara's public trust chain \(root.crt + issuing.crt\) and CRL.) Tj ET
+BT /F1 8 Tf 45 52 Td (Domain: portal.dhrubotara.test | Signer Identity: report-signer.dhrubotara.test \(RSA-3072\)) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Title (Dhrubotara Diagnostic Report REP-003) /Author (Dhrubotara Diagnostics Lab) /Creator (Dhrubotara Report Generator 1.0) /CreationDate (D:20261219090845Z) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000327 00000 n 
+0000000402 00000 n 
+0000002366 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+2547
+%%EOF
