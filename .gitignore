@@ -1,16 +1,45 @@
-# Secrets and runtime state
-**/*.key
-**/*.pem
-**/passphrases*
-**/*.srl
-**/*.db
-**/*.sqlite
-**/*.sqlite3
-**/__pycache__/
+# Machine-specific configuration and secret material
 .env
-.venv/
+.env.*
+!.env.example
+.local/
+secrets/
+private/
+*.key
+*.key.*
+*.p12
+*.pfx
+*.jks
+*.pem
+*.der
+*.pass
+*.srl
 
-# CA databases and private evidence
-pki/private/
+# Live CA state, databases and raw runtime output
+index.txt*
+serial
+serial.old
+crlnumber*
+newcerts/
+runtime/
+*.db
+*.sqlite*
+*.log
+*.pcap
+*.pcapng
+
+# Local dependencies and caches
+.venv/
+__pycache__/
+node_modules/
+.DS_Store
+**/passphrases*
 deployment/services/keys/
-evidence/S/private/
+*.p8
+*.pkcs8
+*.keybag
+*.csr.tmp
+*.old
+ca-state/
+
+pki/.publish.*/
