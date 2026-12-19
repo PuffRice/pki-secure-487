@@ -2,9 +2,15 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PRIVATE_DIR="$ROOT/deployment/services/keys"
-CSR_DIR="$ROOT/pki/requests"
+PRIVATE_DIR="${PRIVATE_DIR:-$ROOT/deployment/services/keys}"
+CSR_DIR="${CSR_DIR:-$ROOT/pki/requests}"
 
+for name in server-portal api-upload branch-01; do
+  if [[ -f "$CSR_DIR/$name.csr" ]]; then
+    [[ -f "$PRIVATE_DIR/$name.key" ]] || { echo "Existing public request without local key: $name. Use fresh directories." >&2; exit 1; }
+    cmp <(openssl req -in "$CSR_DIR/$name.csr" -noout -pubkey) <(openssl pkey -in "$PRIVATE_DIR/$name.key" -pubout) || exit 1
+  fi
+done
 mkdir -p "$PRIVATE_DIR" "$CSR_DIR"
 chmod 700 "$PRIVATE_DIR"
 

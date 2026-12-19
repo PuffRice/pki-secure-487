@@ -36,7 +36,7 @@ from server import create_server as create_upload_server  # noqa: E402
 
 
 FIXTURES = REPO_ROOT / "tls" / "fixtures"
-KEYS = REPO_ROOT / "deployment" / "services" / "keys"
+KEYS = REPO_ROOT / "tls" / "fixtures" / "private"
 
 
 class _FixedHostHTTPSConnection(http.client.HTTPSConnection):
@@ -399,7 +399,7 @@ class SecureCommunicationTests(unittest.TestCase):
 
     # TC11: Expiry monitoring advance warnings
     def test_tc11_expiry_monitoring_warnings(self) -> None:
-        findings = scan_directory(FIXTURES, warn_days=30, critical_days=7, crl_warn_hours=24)
+        findings = scan_directory(FIXTURES, warn_days=30, critical_days=7, crl_warn_hours=0.1)
         by_name = {Path(f["file"]).name: f for f in findings}
         self.assertEqual(by_name["expiring-soon.pem"]["status"], "CRITICAL")
         self.assertEqual(by_name["branch-expired.pem"]["status"], "EXPIRED")

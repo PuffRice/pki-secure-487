@@ -20,3 +20,14 @@ D1-R02. R used Codex to initialize the shared scaffold, branch workflow and draf
 R supplied scope, host selection and team decisions. Codex assisted with the scaffold, Git integration, policy draft, shell scripts, VM rehearsal, tests, A4 entries and build record. Automated checks covered signature validation, matching keys, file permissions, chain constraints, rejection paths, hash consistency and scaffold tests. R must independently review the work and record actual checks for A’s Form B consolidation. No personal reflection is asserted.
 
 Sources include the project specification §§6.3–6.4 and CR4, task plan §§3 and 7, A’s architecture proposal, S’s public requests, RFC 5280 and RFC 9336. OpenSSL verification covers the test hierarchy only. It does not establish PDF reader compatibility or deployed TLS behavior.
+
+## 19 December 2026
+
+R requested integration of the two main-branch contributions with the earlier CA scaffold. Codex ran the software checks below against temporary credentials. The earlier Day 1 evidence and hashes refer to commit 1b378e4. To check that snapshot in isolation, export the commit and run its SHA256SUMS from that checkout. The current code includes a director signature gate that was absent from the original rehearsal.
+
+- Added role-bound requests, issuer state, purpose checks, a signed approval workflow, immediate revocation, renewal, CRL refresh, immutable-by-convention event files and independent checkpoint verification. The log is owner-writable at the directory level. Retain off-host checkpoints.
+- Tested the revised ceremony in isolated temporary directories. Confirmed rejection before state creation with a mismatched signature and a working public chain after a matching decision. This rerun used no real CA and made no change to system trust.
+- Rehearsed the fresh checkout, client, API, database, document signer, separate timestamp service and portal on loopback. The new combined case covers a live list replacement. Historical failures and the retest index are in evidence/R/candidate.
+- Consolidated the report, policy, standards, interactions, resource register and presentation. Individual reflections and witnessed checks remain with the team.
+
+For current files run `sha256sum -c evidence/R/candidate/SHA256SUMS` at the repository root. Review [coverage](../final/coverage.md) before recording any requirement as accepted.

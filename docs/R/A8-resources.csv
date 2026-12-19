@@ -1,0 +1,8 @@
+Resource,Type,Used for,Why chosen,Limitations
+OpenSSL 4.1.0,Software,"Requests, path verification, TLS, CMS and timestamps",One CLI supports repeatable interoperability checks.,Local build capabilities can differ from those on the integration PC.
+Python 3.14.10 and SQLite,Runtime,"Lab services, uploads and automated checks",Reproducible with a small local database.,Threaded lab services need additional production hardening.
+cryptography 51.0.1,Python library,"Typed X.509 checks, CRLs and reviewer signatures",Explicit role checks avoid parsing request text.,Requires a compatible wheel for offline installation.
+QEMU and KVM,Virtualization,Day 1 disconnected root rehearsal,The guest can run without a network adapter.,A privileged host operator remains trusted.
+RFC Editor,Technical standards,"A5 certificate, TLS, HSTS and timestamp mapping",Published protocol definitions identify each check.,They do not set the local approval process or lab deadlines.
+Bangladesh ICT Division law index,Government catalogue,Identify the current cyber and data protection instruments.,Primary list flags changes since the earlier draft.,A must still check operative clauses and commencement.
+Git and GitHub,Version control,"Private source, evidence and candidate tag",Reviewable history and reproducible file locations.,Git history cannot substitute for an independent checkpoint or key vault.

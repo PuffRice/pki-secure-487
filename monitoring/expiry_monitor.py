@@ -64,7 +64,7 @@ def inspect_x509_expiry(
 def inspect_crl_freshness(
     crl_path: Path,
     *,
-    warn_hours: int = 24,
+    warn_hours: float = 0.1,
     now: datetime | None = None,
 ) -> dict[str, Any]:
     """Inspect a PEM CRL's nextUpdate timestamp and return its freshness status."""
@@ -105,13 +105,13 @@ def scan_directory(
     *,
     warn_days: int = 30,
     critical_days: int = 7,
-    crl_warn_hours: int = 24,
+    crl_warn_hours: float = 0.1,
     now: datetime | None = None,
 ) -> list[dict[str, Any]]:
     """Scan a directory for *.pem certificates and *.crl.pem CRLs."""
     results: list[dict[str, Any]] = []
-    for path in sorted(target_dir.glob("*.pem")):
-        if path.name.endswith(".crl.pem"):
+    for path in sorted(p for p in target_dir.iterdir() if p.suffix in {".pem", ".crt", ".crl"}):
+        if path.name.endswith((".crl.pem", ".crl")):
             results.append(inspect_crl_freshness(path, warn_hours=crl_warn_hours, now=now))
         else:
             results.append(
@@ -132,7 +132,7 @@ def main() -> int:
     )
     parser.add_argument("--warn-days", type=int, default=30)
     parser.add_argument("--critical-days", type=int, default=7)
-    parser.add_argument("--crl-warn-hours", type=int, default=24)
+    parser.add_argument("--crl-warn-hours", type=float, default=0.1)
     parser.add_argument("--json", action="store_true", help="Output JSON report.")
     args = parser.parse_args()
 

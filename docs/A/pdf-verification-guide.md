@@ -18,13 +18,10 @@ Every official PDF report downloaded from `https://portal.dhrubotara.test` carri
    - **`indeterminate`** — Verification could not confirm revocation status right now (for example, the revocation list is temporarily unavailable). Treat as unverified until confirmed.
 
 ### Method B — Offline / Command-Line Verification (For Clinics & Auditors)
-Download the official public trust chain (`root.crt` + `issuing.crt`) and current revocation list (`issuing.crl`) from Dhrubotara's public trust page, then run:
+Use the lab’s independently pinned chain and current signed CRL. Place REP-001.signed.pdf and REP-001.signed.pdf.tsr in the same directory and run from the lab checkout.
+
 ```bash
-python report-signing/verify_report.py \
-  --input REP-001.signed.pdf \
-  --ca-file pki/public/ca-chain.crt \
-  --crl lifecycle/public/issuing.crl \
-  --require-crl
+python report-signing/verifier.py REP-001 --directory /path/to/reports
 ```
 - **Exit code `0` (`"status": "valid"`):** Genuine and unmodified.
 - **Exit code `2` (`"status": "invalid"`):** Tampered file, unsigned trailing bytes, untrusted signer, or **revoked signing certificate**.
@@ -37,14 +34,9 @@ python report-signing/verify_report.py \
 
 ---
 
-## 2. Timestamping Decision (D1-A07 / CR8, CR11)
+## 2. Timestamp and publication
 
-- **Decision for Lab Prototype:** Signed PDFs embed the signing service's UTC signing time (`/M (D:YYYYMMDDHHMMSS+00'00')`) inside the PDF signature dictionary, **without** calling an external third-party RFC 3161 Time Stamping Authority (TSA).
-- **Rationale:** The lab runs on an isolated `internal: true` network with no external internet access, and running a separate internal TSA is outside the 64-hour project scope.
-- **Limitation & Long-Term Impact:** Without a trusted RFC 3161 timestamp, once the signing certificate expires (or is later revoked), a verifier cannot cryptographically prove that a historical PDF was signed *before* expiration/revocation.
-- **Production Upgrade Path:** In production, integrate an RFC 3161 TSA (or CCA-licensed timestamping service) and PAdES-LTV (Long-Term Validation) embedding of CRLs/OCSP responses so diagnostic reports remain verifiable for years.
-
----
+Keep the signed PDF and its matching .tsr receipt together. A date printed in the PDF is not independent evidence. The portal verifies a separate lab timestamp over the final signed bytes. A missing receipt leaves verification indeterminate. An invalid receipt or revoked TSA certificate blocks release. The lab time source provides no external legal assurance. Contact the laboratory through its registered number if verification fails. Do not rely on a screenshot or on a forwarded PDF without verification.
 
 ## 3. Legal & Technical Caveat
 
@@ -58,6 +50,5 @@ python report-signing/verify_report.py \
 | Residual Risk | Impact | Mitigation / Acceptance |
 |---|---|---|
 | **User skips verification** | Patient/employer accepts a visually convincing forged PDF without checking the signature. | Plain-language guide above + prominent verification notice in every PDF footer + portal `/verify` integration. |
-| **No RFC 3161 TSA in lab** | Reports cannot prove pre-expiry signing time after certificate expiration. | Documented above; planned RFC 3161 / PAdES-LTV upgrade in production. |
 | **Software-protected signing key (no HSM in lab)** | Host OS compromise could expose `report-signer.key`. | Local `0600` permissions, strict key isolation inside `sign_report.py`, gitignored `*.key`, rapid CRL revocation (`TC25`), and HSM migration in production. |
 | **CRL propagation window (≤ 15 min)** | A newly compromised signing key could verify as valid until the updated CRL is fetched. | Short CRL refresh interval, `--require-crl` fail-safe (`indeterminate`), and emergency CRL publication playbook (`D2-R09`). |

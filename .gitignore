@@ -43,3 +43,12 @@ deployment/services/keys/
 ca-state/
 
 pki/.publish.*/
+
+# Lab-only generated output
+tls/fixtures/
+deployment/signing/keys/
+report-signing/signed/
+*.sqlite-journal
+*.db-wal
+*.db-shm
+*.jsonl

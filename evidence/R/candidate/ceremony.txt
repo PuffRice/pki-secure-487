@@ -1,0 +1,3 @@
+Rejected wrong managing director signature before root setup
+Accepted bound authorization and installed matching issuer in isolated temporary directories
+Passed chain checks. Synthetic directory test only, no VM or personal approval asserted.

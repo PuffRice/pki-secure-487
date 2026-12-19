@@ -6,7 +6,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 FIX_DIR="$ROOT/tls/fixtures"
-KEY_DIR="$ROOT/deployment/services/keys"
+KEY_DIR="$FIX_DIR/private"
 CA_DIR="$KEY_DIR/ca"
 
 mkdir -p "$FIX_DIR" "$CA_DIR/newcerts" "$KEY_DIR"
@@ -101,7 +101,7 @@ authorityKeyIdentifier = keyid,issuer
 EOF
 
 # Ensure Day 1 + api-upload keys & CSRs exist
-bash "$ROOT/scripts/generate_service_csrs.sh" >/dev/null
+CSR_DIR="$FIX_DIR/requests" PRIVATE_DIR="$KEY_DIR" bash "$ROOT/scripts/generate_service_csrs.sh" >/dev/null
 
 sign_csr() {
   local csr="$1"
@@ -114,11 +114,11 @@ sign_csr() {
 }
 
 # 3. Sign portal.dhrubotara.test and api.dhrubotara.test
-sign_csr "$ROOT/pki/requests/server-portal.csr" "$FIX_DIR/server-portal.pem" "server_ext" 90
-sign_csr "$ROOT/pki/requests/api-upload.csr" "$FIX_DIR/api-upload.pem" "server_ext" 90
+sign_csr "$FIX_DIR/requests/server-portal.csr" "$FIX_DIR/server-portal.pem" "server_ext" 90
+sign_csr "$FIX_DIR/requests/api-upload.csr" "$FIX_DIR/api-upload.pem" "server_ext" 90
 
 # 4. Sign branch-01.dhrubotara.test
-sign_csr "$ROOT/pki/requests/branch-01.csr" "$FIX_DIR/branch-01.pem" "client_ext" 90
+sign_csr "$FIX_DIR/requests/branch-01.csr" "$FIX_DIR/branch-01.pem" "client_ext" 90
 
 # Helper to create extra client certs for testing
 make_client_cert() {
@@ -186,7 +186,7 @@ openssl ca -batch -config "$CA_DIR/openssl-ca.cnf" \
   -revoke "$FIX_DIR/branch-revoked.pem" -crl_reason keyCompromise >/dev/null 2>&1
 
 openssl ca -batch -config "$CA_DIR/openssl-ca.cnf" \
-  -gencrl -crldays 7 -out "$FIX_DIR/issuing.crl.pem" >/dev/null 2>&1
+  -gencrl -crlsec 900 -out "$FIX_DIR/issuing.crl.pem" >/dev/null 2>&1
 
 openssl ca -batch -config "$CA_DIR/openssl-ca.cnf" \
   -gencrl -crlsec 1 -out "$FIX_DIR/expired.crl.pem" >/dev/null 2>&1

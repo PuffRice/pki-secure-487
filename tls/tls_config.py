@@ -6,6 +6,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import subprocess
 from pathlib import Path
 import socket
 import ssl
@@ -118,21 +119,40 @@ def build_server_ssl_context(
         if not ca_path.exists():
             raise FileNotFoundError(f"CA chain file not found: {ca_path}")
 
-        if crlfile is not None:
-            crl_path = Path(crlfile)
-            ctx.verify_flags |= ssl.VERIFY_CRL_CHECK_LEAF
-            if not crl_path.exists():
-                # Fail-closed: load only CA (no CRL) while VERIFY_CRL_CHECK_LEAF is set,
-                # so OpenSSL rejects every client handshake with 'unable to get certificate CRL'.
-                ctx.load_verify_locations(cafile=str(ca_path))
-            else:
-                bundle_text = ca_path.read_text(encoding="utf-8") + "\n" + crl_path.read_text(encoding="utf-8")
-                with tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False, encoding="utf-8") as tmp:
-                    tmp.write(bundle_text)
-                    temp_bundle = Path(tmp.name)
-                ctx.load_verify_locations(cafile=str(temp_bundle))
+        if not crlfile:
+            raise ValueError("mTLS requires a CRL path")
+        crl_path = Path(crlfile)
+        ctx.verify_flags |= ssl.VERIFY_CRL_CHECK_LEAF
+        ctx.options |= ssl.OP_NO_TICKET
+        ctx.num_tickets = 0
+        raw = crl_path.read_bytes() if crl_path.exists() else b""
+        if raw:
+            with tempfile.NamedTemporaryFile("wb") as tmp:
+                tmp.write(ca_path.read_bytes() + b"\n" + raw)
+                tmp.flush()
+                ctx.load_verify_locations(cafile=tmp.name)
         else:
             ctx.load_verify_locations(cafile=str(ca_path))
+
+        # Replace the whole trust store on a CRL change. Never accumulate old CRLs.
+        cutoff = None
+        if raw:
+            result = subprocess.run(["openssl", "crl", "-noout", "-lastupdate", "-dateopt",
+                                     "iso_8601"], input=raw, check=True, capture_output=True)
+            cutoff = datetime.fromisoformat(result.stdout.decode().strip().split("=",1)[1]
+                                             .replace("Z","+00:00")).timestamp() + 900
+
+        def refresh():
+            current = crl_path.read_bytes() if crl_path.exists() else b""
+            if current != raw:
+                fresh, _ = build_server_ssl_context(certfile=certfile, keyfile=keyfile,
+                    require_client_cert=True, cafile=cafile, crlfile=crlfile,
+                    min_version=min_version, ciphers=ciphers)
+                return fresh
+            return None
+
+        ctx.refresh_crl = refresh
+        ctx.crl_cutoff = cutoff
 
     return ctx, temp_bundle
 
@@ -165,6 +185,14 @@ class HardenedTLSHTTPServer(ThreadingHTTPServer):
         if self.ssl_context is None:
             return conn, addr
         try:
+            if hasattr(self.ssl_context, "refresh_crl"):
+                try:
+                    self.ssl_context = self.ssl_context.refresh_crl() or self.ssl_context
+                except (ValueError, subprocess.SubprocessError) as exc:
+                    raise ssl.SSLError("Invalid CRL update") from exc
+                cutoff = self.ssl_context.crl_cutoff
+                if cutoff and datetime.now(timezone.utc).timestamp() >= cutoff:
+                    raise ssl.SSLError("CRL has expired")
             ssl_conn = self.ssl_context.wrap_socket(conn, server_side=True)
             return ssl_conn, addr
         except (ssl.SSLError, OSError) as exc:

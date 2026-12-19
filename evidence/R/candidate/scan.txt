@@ -1,0 +1,1 @@
+PASS 154 indexed paths. Checked private-key markers, selected key/database extensions, local filenames and common token patterns.

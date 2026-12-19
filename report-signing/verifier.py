@@ -76,7 +76,8 @@ def verify_report(
     signed_dir: Path | None = None,
     ca_file: Path | None = None,
     crl_file: Path | None = None,
-    require_crl: bool = False,
+    require_crl: bool = True,
+    require_timestamp: bool = True,
 ) -> dict[str, Any]:
     """Verify a signed PDF by report_id using the lab trust chain and CRL.
 
@@ -114,9 +115,31 @@ def verify_report(
             crl_file=resolved_crl,
             require_crl=require_crl,
         )
+        if result["status"] == "valid":
+            expected = f"(Report ID:   {clean_id})".encode()
+            if expected not in pdf_path.read_bytes():
+                result.update(status="invalid", reason="Signed report identifier mismatch")
+            elif require_timestamp:
+                from timestamp import verify_timestamp
+                status = verify_timestamp(pdf_path, resolved_ca, resolved_crl)
+                if status != "valid":
+                    result.update(status=status, reason="Lab timestamp missing or invalid")
+                else:
+                    result["reason"] += " Lab timestamp verified."
     finally:
         if cleanup_ca is not None:
             cleanup_ca.unlink(missing_ok=True)
 
     result["signature_status"] = result["status"]
     return result
+
+if __name__ == "__main__":
+    import argparse
+    import json
+    parser = argparse.ArgumentParser(description="Check a signed report and its lab timestamp")
+    parser.add_argument("report_id")
+    parser.add_argument("--directory",type=Path,required=True)
+    args = parser.parse_args()
+    result = verify_report(args.report_id,signed_dir=args.directory)
+    print(json.dumps(result, indent=2))
+    sys.exit({"valid":0,"invalid":2,"indeterminate":3}[result["status"]])

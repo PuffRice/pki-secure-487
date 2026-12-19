@@ -1,0 +1,8 @@
+Requirement A,Requirement B,Interaction or conflict,Resolution
+CR4 identity,CR6 branch uploads,A trusted certificate alone cannot authorize a branch.,Require clientAuth and an active registered identity. Check the stored attribution in TC16.
+CR7 revocation,CR11 continuity,A broken link can prevent status refresh while care continues.,Allow only a current signed list. Stop at 15 minutes and escalate delays through staff.
+CR8 signed reports,CR9 key custody,Giving the portal a signing key would let it create reports.,"Run signing separately. Supply only signed PDFs, receipt and public trust material to the portal."
+CR13 independent approval,CR7 urgent revocation,An impersonator can exploit urgency. A slow callback prolongs exposure.,Isolate the affected service immediately. Confirm the serial independently before formal revocation.
+EX4 audit,CR14 privacy,A detailed public issuance history can reveal identities.,Restrict the ledger to operators and share only checkpoints. Exclude patient data and credentials.
+EX3 hybrid TLS,CR5 compatibility,A negotiated hybrid group on one client says little about older clients.,Preserve the handshake evidence and test the actual branch stack before migration.
+CR8 timestamps,CR12 validation,The PDF alone cannot demonstrate independent timing.,Retain the matching receipt and test denial after the TSA certificate is revoked.

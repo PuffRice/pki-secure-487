@@ -1,17 +1,5 @@
-# Document-Signing Certificate Request (D2-A01)
+# Signing identity
 
-Submit this public CSR to **Member R** (Online Issuing CA) via PR to `develop`.
+The archived request in `retired-request.csr` is ineligible for issuance. It requests email protection and a different organization. Its actual file SHA-256 is `ea05d8a69648225f1dcebe9bac8354d1296ce06b5b7833686bd755b826b31855`. Do not approve or reuse it.
 
-| Field | Value |
-|---|---|
-| **Requester** | Member A |
-| **Requested Role** | PDF Document Signing (`report-signer`) |
-| **CSR Path** | `deployment/signing/report-signer.csr` |
-| **CSR SHA-256** | `185952ca7ae3daedc65305f8c792fc32ea329e7238a922ae612f48d4af32f99e` |
-| **Subject** | `C=BD, ST=Dhaka, L=Dhaka, O=Dhrubotara Diagnostics, OU=Report Signing Service, CN=report-signer.dhrubotara.test` |
-| **SANs** | `email:signing@dhrubotara.test`, `DNS:report-signer.dhrubotara.test` |
-| **Key Algorithm / Size** | RSA-3072 (generated locally; private key is **never** committed or transferred) |
-| **Signature Hash** | SHA-384 |
-| **Requested Key Usage** | `critical, digitalSignature, nonRepudiation` |
-| **Requested EKU** | `emailProtection`, Adobe Authentic Documents (`1.2.840.113583.1.1.5`) — strictly **no** `serverAuth` or `clientAuth` |
-| **Expected Output from R** | `pki/public/report-signer.crt` (plus `pki/public/root.crt`, `pki/public/issuing.crt`, and `lifecycle/public/issuing.crl`) |
+On the signing host use `python pki/request.py document ~/document-state`. On the separate timestamp service use `python pki/request.py tsa ~/tsa-state`. Check the printed digest independently. Only the public CSR leaves each host. Request digitalSignature and the single purpose in the [policy](../../docs/R/certificate-policy.md). The [operator procedure](../pki/operations.md) covers issuance and verification.

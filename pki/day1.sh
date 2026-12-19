@@ -9,7 +9,7 @@ org='/C=BD/O=Dhrubotara Diagnostics Lab'
 issuer='Dhrubotara Lab Issuing CA'
 die() { echo "$*" >&2; exit 1; }
 digest() { sha256sum "$1" | cut -d ' ' -f1; }
-audit() { printf '%s R %s\n' "$(date -u +%FT%TZ)" "$*" >> "$state/operations.txt"; }
+audit() { printf '%s %s %s\n' "$(date -u +%FT%TZ)" "$(id -un)" "$*" >> "$state/operations.txt"; }
 
 initialize() {
     case "$state/" in "${base%/*}/"*) die 'Use a dedicated VM account' ;; esac
@@ -44,17 +44,21 @@ request)
     sha256sum public/issuing.csr
     ;;
 root)
-    [ "$#" = 4 ] || die 'root ABSOLUTE_CSR_PATH APPROVED_SHA256 CONFIRMING_MEMBER'
+    [ "$#" = 4 ] || die 'root ABSOLUTE_CSR_PATH APPROVED_SHA256 ABSOLUTE_SIGNATURE_PATH'
     case "$2" in /*) ;; *) die 'Use an absolute CSR path' ;; esac
-    case "$4" in A|S) ;; *) die 'Independent confirmation by A or S required' ;; esac
+    case "$4" in /*) ;; *) die 'Absolute authorization signature path required' ;; esac
     [ ! -e "$state" ] || die 'CA already initialized'
     work=$(mktemp -d)
     trap 'rm -rf "$work"' EXIT
     cp "$2" "$work/issuing.csr"
     cd "$work"
     check_csr issuing.csr "$3"
+    printf 'Dhrubotara CA ceremony v1 %s' "$3" > ceremony
+    openssl pkeyutl -verify -pubin -inkey "$HOME/managing-director.pub" -rawin -in ceremony -sigfile "$4" || die 'Director authorization required'
+    cp "$4" director.sig
     initialize root
-    audit "issuer request $3 confirmed by $4"
+    cp "$work/director.sig" "$work/issuing.csr" .
+    audit "issuer request $3 confirmed by managing director"
     openssl req -config "$config" -new -x509 -sha384 -days 1825 -extensions root \
         -key private/ca.key -subj "$org/CN=Dhrubotara Lab Offline Root CA" -out ca.crt
     openssl ca -config "$config" -batch -notext -extensions issuing -days 730 \

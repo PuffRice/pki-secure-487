@@ -1,0 +1,6 @@
+19 December 2026, engineering observations summarized from the pre-integration review and retests.
+1. Clean combined checkout. Python SSL reported KEY_VALUES_MISMATCH before the secure communication suite. Disposable matching requests allowed setup. Fixture isolation became the permanent fix.
+2. After regenerating requests, TC16/TC32 raised KeyError for branch_id. The merged portal response now retains branch and patient metadata. See E-R-17 and the signed receipt case in E-R-15.
+3. After shortening CRL validity to 900 seconds, TC11 returned WARNING under a 24-hour threshold. Six minutes now separates an approaching cutoff from a new list. Rechecked in E-R-17.
+4. The original S register recorded only 55 characters for E-S-D4-04. See the recomputed source digest in E-R-20. Preserve the original register as historical evidence.
+These are summarized failures. Do not represent them as verbatim lab transcripts.

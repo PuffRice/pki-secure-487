@@ -1,0 +1,24 @@
+test_TC01_chain (__main__.Rehearsal.test_TC01_chain) ... ok
+test_TC02_untrusted (__main__.Rehearsal.test_TC02_untrusted) ... ok
+test_TC04_no_approval (__main__.Rehearsal.test_TC04_no_approval) ... ok
+test_TC05_branch_as_server (__main__.Rehearsal.test_TC05_branch_as_server) ... ok
+test_TC06_wrong_profile (__main__.Rehearsal.test_TC06_wrong_profile) ... ok
+test_TC07_expiry (__main__.Rehearsal.test_TC07_expiry) ... ok
+test_TC08_revoked (__main__.Rehearsal.test_TC08_revoked) ... ok
+test_TC09_renew (__main__.Rehearsal.test_TC09_renew) ... ok
+test_TC10_crl (__main__.Rehearsal.test_TC10_crl) ... Installed CRL 26 2026-12-19 14:13:24+00:00
+ok
+test_TC26_urgent_unverified (__main__.Rehearsal.test_TC26_urgent_unverified) ... ok
+test_TC27_compliant (__main__.Rehearsal.test_TC27_compliant) ... ok
+test_TC28_disposable_policy_alert (__main__.Rehearsal.test_TC28_disposable_policy_alert) ... ok
+test_TC29_tamper (__main__.Rehearsal.test_TC29_tamper) ... ok
+test_TC31_permissions (__main__.Rehearsal.test_TC31_permissions) ... ok
+test_TC32_full_lab_path (__main__.Rehearsal.test_TC32_full_lab_path) ... ok
+test_reviewer_binding (__main__.Rehearsal.test_reviewer_binding) ... ok
+test_sensitive_role_requires_reviewer (__main__.Rehearsal.test_sensitive_role_requires_reviewer) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 3.669s
+
+OK
+127.0.0.1 - "GET /api/reports/REP-R32 HTTP/1.1" 200 -

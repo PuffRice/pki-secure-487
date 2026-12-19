@@ -1,0 +1,11 @@
+ID,Path,SHA-256
+E-R-15,evidence/R/candidate/R.txt,327f0134ab8f4869d4c138539f23fd2a63da8a379f4d504c3a44fca7e91e0ece
+E-R-16,evidence/R/candidate/A.txt,e96d1b7737246c9d7ee247397da0ed1ff650567cea176ccfb98fcd6d33a47cb1
+E-R-17,evidence/R/candidate/S.txt,e8e5c7c3cda9f9a673a29b40d2c634ff41611ce6015731a02dc9696194c5c2f1
+E-R-18,evidence/R/candidate/scan.txt,7ebdeefc27ab19039c5c29f678bb45e993b87bafe145334faf578c46c4d3f44a
+E-R-19,evidence/R/candidate/ceremony.txt,da024a5a38f9c5e3c887bc351d89fe88ce8c2851b3a593e1b875b223c89c5257
+E-R-20,evidence/R/candidate/historical-S.csv,f9a29f3ca3ce4aab386cec69ea60e2ea40d21c0b5b447dbfe69c507f038f7b0b
+E-R-21,docs/final/tests.csv,96fca1977fd398a214c46971dbad9a8f320c20a8de6b5af4e68b50d11f9b5b9c
+E-R-22,docs/final/report.pdf,621d1615ffae28d7afe066b8d6e224de0ba0698dd2217952304e9390b730d6c8
+E-R-23,presentation/R/member-R.pptx,b25697b724068943c50f28cf9fbbb82ce8add1dc281216a387206ab7a3ca88d6
+E-R-24,evidence/R/candidate/failures.txt,1bb62f586c01479060e04e8dfe9cae46f093caf238cd5c16b215915897f2a8b7

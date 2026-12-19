@@ -3,7 +3,7 @@
 
 Security rules:
 - Private key is written to a gitignored *.key path (default: deployment/signing/keys/report-signer.key).
-- NEVER commit or transfer private keys. Only submit deployment/signing/report-signer.csr to R.
+- NEVER commit or transfer private keys. Only submit deployment/signing/report-signer.csr to the issuing officer.
 """
 
 from __future__ import annotations
@@ -20,10 +20,7 @@ HERE = Path(__file__).resolve().parent
 DEFAULT_KEY_PATH = HERE / "keys" / "report-signer.key"
 DEFAULT_CSR_PATH = HERE / "report-signer.csr"
 
-DEFAULT_SUBJECT = (
-    "/C=BD/ST=Dhaka/L=Dhaka/O=Dhrubotara Diagnostics"
-    "/OU=Report Signing Service/CN=report-signer.dhrubotara.test"
-)
+DEFAULT_SUBJECT = "/C=BD/O=Dhrubotara Diagnostics Lab/CN=Dhrubotara Diagnostics Report Signing"
 
 
 def find_openssl() -> str:
@@ -47,13 +44,14 @@ def generate_key_and_csr(
     subject: str = DEFAULT_SUBJECT,
     force: bool = False,
 ) -> tuple[Path, Path, str]:
+    os.umask(0o077)
     openssl = find_openssl()
     key_path.parent.mkdir(parents=True, exist_ok=True)
     csr_path.parent.mkdir(parents=True, exist_ok=True)
 
-    if key_path.exists() and not force:
+    if (key_path.exists() or csr_path.exists()) and not force:
         raise FileExistsError(
-            f"Private key already exists at {key_path}. Pass --force to overwrite."
+            f"Key or CSR already exists. Pass --force to overwrite."
         )
 
     # 1. Generate RSA-3072 private key locally
@@ -76,17 +74,13 @@ prompt = no
 
 [req_dn]
 C = BD
-ST = Dhaka
-L = Dhaka
-O = Dhrubotara Diagnostics
-OU = Report Signing Service
-CN = report-signer.dhrubotara.test
+O = Dhrubotara Diagnostics Lab
+CN = Dhrubotara Diagnostics Report Signing
 
 [v3_req]
 basicConstraints = critical, CA:FALSE
-keyUsage = critical, digitalSignature, nonRepudiation
-extendedKeyUsage = emailProtection, 1.2.840.113583.1.1.5
-subjectAltName = email:signing@dhrubotara.test, DNS:report-signer.dhrubotara.test
+keyUsage = critical, digitalSignature
+extendedKeyUsage = 1.3.6.1.5.5.7.3.36
 """
     with tempfile.NamedTemporaryFile("w", suffix=".cnf", delete=False, encoding="utf-8") as tmp:
         tmp.write(cnf_content)
@@ -136,7 +130,7 @@ def main() -> int:
         force=args.force,
     )
     print(f"Generated RSA-3072 private key (LOCAL ONLY, gitignored): {key_path}")
-    print(f"Generated public CSR (submit to Member R):               {csr_path}")
+    print(f"Generated public CSR (submit to the issuing IT officer):               {csr_path}")
     print(f"CSR SHA-256:                                             {csr_sha256}")
     return 0
 

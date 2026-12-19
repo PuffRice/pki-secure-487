@@ -1,6 +1,6 @@
-# R’s Day 1 CA ceremony
+# Offline root and issuer ceremony
 
-Use R’s separate integration PC. The files in `evidence/R/rehearsal/` are disposable public examples. Never install them. The real trust directory `pki/public/` is created only after the ceremony.
+Use the separate integration PC. The files in `evidence/R/rehearsal/` are disposable public examples. Never install them. The real trust directory `pki/public/` is created only after the ceremony.
 
 ## Prepare the lab
 
@@ -15,19 +15,18 @@ Transfer only named public files using separate removable media. The paths below
 openssl req -in ~/ca-state/public/issuing.csr -noout -verify -subject -text
 ```
 
-Send only `issuing.csr` to the root. R and A or S independently compare the printed file SHA-256 with the approved request over a pre-registered channel. Record the member, UTC time, channel and hash. Stop if the signature, P-384 key, subject or approval is wrong.
+Send only `issuing.csr` to the root. The operating IT officer and managing director independently compare the printed file SHA-256 with the approved request over a pre-registered channel. Record the officer account, director confirmation, UTC time, channel and hash. First [enroll the director](operations.md#roles-and-enrollment) and independently pin the public verification key at ~/managing-director.pub on the root VM. On the director’s separate approval device run `python approval-workflow/review.py managing-director root --file issuing.csr --out ceremony.sig`. The signature authorizes this exact enrollment. Transfer ceremony.sig via the public input medium and retire the signed request after this single ceremony. The director never handles CA keys. Stop if the signature, P-384 key, subject or approval is wrong.
 
 ## 2. Offline root VM
 
-Log VM startup, reason and network disconnection. Set the two variables at the console using the actual confirmation. These values are public. The command creates a new root and signs one issuer.
+Log VM startup, reason and network disconnection. Set the digest variable at the console using the actual confirmation. These values are public. The command creates a new root and signs one issuer.
 
 ```sh
 read -r approved_csr_sha256
-read -r confirming_member
-./pki/day1.sh root /media/in/issuing.csr "$approved_csr_sha256" "$confirming_member"
+./pki/day1.sh root /media/in/issuing.csr "$approved_csr_sha256" /media/in/ceremony.sig
 ```
 
-Use A or S for the confirming member. Record the root **file** SHA-256 from the console independently of the media. Export only `~/ca-state/public/root.crt` and `issuing.crt`. Preserve an encrypted offline backup of the CA state and confirm its custody. Shut down the root, record the time and leave it disconnected. Preserve the local operations log. Do not export the VM disk.
+Record the root **file** SHA-256 from the console independently of the media. Export only `~/ca-state/public/root.crt` and `issuing.crt`. Preserve an encrypted offline backup of the CA state and confirm its custody. Shut down the root, record the time and leave it disconnected. Preserve the local operations log. Do not export the VM disk.
 
 ## 3. Issuing VM and separate client
 
@@ -47,11 +46,13 @@ read -r root_sha256
 ./tests/R/check-chain.sh pki/public "$root_sha256"
 ```
 
-Record output, command, time, client and SHA-256 hashes under fresh evidence IDs. Review and publish only `root.crt`, `issuing.crt` and `chain.crt` in `pki/public/` via R’s PR. The bundle is issuer first, root last. Trust only the verified root inside lab VMs. TLS endpoints send the leaf and issuer. Never modify everyday trust stores. Repeat acceptance checks with real lab endpoints after Day 2 issuance.
+Record output, command, time, client and SHA-256 hashes under fresh evidence IDs. Review and publish only `root.crt`, `issuing.crt` and `chain.crt` in `pki/public/` via the reviewed lab publication workflow. The bundle is issuer first, root last. Trust only the verified root inside lab VMs. TLS endpoints send the leaf and issuer. Never modify everyday trust stores. Repeat acceptance checks with real lab endpoints after Day 2 issuance.
+
+For current leaf operations use the [integration runbook](operations.md). The examples below describe the original Day 1 manual process. Use the managed request helper for the current unattended service configuration.
 
 ## Endpoint requests
 
-S generates separate requests on the portal, API and branch machines. Use one fresh working directory per identity outside Git. The example creates the missing API request. For the portal change the name to `portal.dhrubotara.test`. For the branch use `branch-01.dhrubotara.test` and `clientAuth`. Run each block in a fresh shell. Avoid rerunning the original batch key generator over existing keys.
+The service administrator generates separate requests on the portal, API and branch machines. Use one fresh working directory per identity outside Git. The example creates the missing API request. For the portal change the name to `portal.dhrubotara.test`. For the branch use `branch-01.dhrubotara.test` and `clientAuth`. Run each block in a fresh shell. Avoid rerunning the original batch key generator over existing keys.
 
 ```sh
 set -eu
@@ -69,7 +70,7 @@ openssl req -verify -noout -text -in "$name.csr"
 sha256sum "$name.csr"
 ```
 
-A generates the report request on the signing host. Coordinate the separate lab TSA profile with A before requesting it.
+The signing host administrator generates the report request on the signing host. Use a distinct TSA role account.
 
 ```sh
 set -eu
@@ -84,4 +85,4 @@ openssl req -verify -noout -text -in report.csr
 sha256sum report.csr
 ```
 
-Submit only the CSR, owner, device ID, purpose and digest through the [contract](../../contracts/README.md). R compares each against the [policy](../../docs/R/certificate-policy.md) before Day 2 issuance.
+Submit only the CSR, owner, device ID, purpose and digest through the [contract](../../contracts/README.md). The issuing officer compares each against the [policy](../../docs/R/certificate-policy.md) before Day 2 issuance.

@@ -1,0 +1,33 @@
+Evidence ID,Type,File or action,SHA-256,Status,Requirement,Notes,Source commit,Check
+E-S-D1-01,File,README.md,217953e5f4c965db4920cac0554e0b879a8456d0cf6bc9c9b67ada0342183553,Complete,CR16,Repository and run instructions,9fa9d95,Original digest verified
+E-S-D1-02,File,portal/server.py,d3686e3979365de91c4d1481eccf40af36300fb964021ce002d6946be1501dfe,Complete,CR5,Minimal synthetic portal,9fa9d95,Original digest verified
+E-S-D1-03,File,portal/templates/index.html,34dcd43a742d95274264575553f3a86d5215a7e6d5034ecc7f11ac45a4e8c6c1,Complete,CR5,Portal user interface,9fa9d95,Original digest verified
+E-S-D1-04,File,docs/S/asset-inventory-a1.csv,1b8a7fd27ee0750342f53d4ab6eacc06e823a90667ec77d7370c9c1e64acc2f5,Complete,CR1,18 assets,9fa9d95,Original digest verified
+E-S-D1-05,File,docs/S/stakeholder-register-a2.csv,025a8fa7068f727bbe5b4543be9c31276349d79a0254fd8f37ece9d8d55b1ac3,Complete,CR2,10 groups and named conflicts,9fa9d95,Original digest verified
+E-S-D1-06,File,docs/S/attack-trees.md,005cfb44b438c5bb668eaa3260871082807f712d8a84a4ce1866d85c6ab8d5ea,Complete,CR3,Two required attack trees,9fa9d95,Original digest verified
+E-S-D1-07,CSR,pki/requests/server-portal.csr,d5e4aad64394948286612fd4e3d300cd0745fce56136550fdef61f1d958cdc5a,Complete,CR4/CR9,P-256 serverAuth CSR,9fa9d95,Original digest verified
+E-S-D1-08,CSR,pki/requests/branch-01.csr,d572894ec556c008182c9719132aa4cc9e70a540a8385762bd03b3d86e89a869,Complete,CR4/CR9,P-256 clientAuth CSR,9fa9d95,Original digest verified
+E-S-D2-01,CSR,pki/requests/api-upload.csr,2d100696403652a69ec90185bf5dea7e2e1ee212c620f13b18045ce6c875b770,Complete,CR4/CR6,P-256 serverAuth CSR for api.dhrubotara.test,527e8f2,Original digest verified
+E-S-D2-02,Script,tls/setup_local_fixtures.sh,9db05097ea5e50517db883583a966751e467dfd8981e25579f1e831854eebd12,Complete,CR4/CR7,Documented local dev CA/cert/CRL fixture generator,527e8f2,Original digest verified
+E-S-D2-03,Module,tls/tls_config.py,c4dcd292842b9b4ede6b9a964465ec40c2ddcf01d5e2b9d8dafc69d17ed7860c,Complete,CR5/CR6/CR7,Hardened TLS 1.2+/1.3 HSTS mTLS CRL and security logging,527e8f2,Original digest verified
+E-S-D2-04,Service,portal/server.py,85e986211e907c5e496d07e3b48be6d9154407e0ed4300f69e7e5134da0f7431,Complete,CR5/CR8,HTTPS HSTS HTTP->HTTPS 308 redirect and DB/signing interface,527e8f2,Original digest verified
+E-S-D2-05,Service,upload-api/server.py,9c106f9073f3cefa88a80c3427905a1e61e9165429aed3c2e3b8248d59467248,Complete,CR6/CR7,mTLS + CRL + branch CN/SAN mapping + audit logging,527e8f2,Original digest verified
+E-S-D2-06,Script,monitoring/expiry_monitor.py,d4e1763acf244a44b63edaff286e2394a8ebd52719948e42fabb7299d72e9331,Complete,CR7,Certificate and CRL expiry advance warning monitor,527e8f2,Original digest verified
+E-S-D3-01,Script,post-quantum/pqc_tls_assessment.py,4e4b5c04f401263acb7056a294aadf5753fe51a7b0153b6f68b831cd277c6987,Complete,EX3,OpenSSL 4.0.3 + Python 3.15 X25519MLKEM768 assessment and verification,527e8f2,Original digest verified
+E-S-D3-02,Doc,post-quantum/README.md,e2db9d7b45bb77a113dcdc7da7bb7d0a797704c88e814158241a0b8091303ff5,Complete,EX3,Hybrid PQC compatibility assessment and config documentation,527e8f2,Original digest verified
+E-S-D3-03,Config,deployment/services/docker-compose.yml,441596a439be0fdfbbabd6a4e351a3484b84a45f6fd452ae34d7010e7026c78c,Complete,CR1/CR5/CR6,Isolated lab compose for HTTPS portal and mTLS upload-api,527e8f2,Original digest verified
+E-S-D3-04,Tests,tests/S/test_secure_communication.py,9616978fc98be9f8bf4c0af3fd34670b54c551067bccdd9ac34f58ed0399bf1a,Complete,CR12/EX3,Automated validation for TC03 TC11-TC22 TC30 TC32,527e8f2,Original digest verified
+E-S-D3-05,Doc,docs/S/lab-architecture.md,9dc319afbcd3c03047cd283f8c23dc4adef7e830d1229ef78eb0e9dbfc7b2034,Complete,CR1,Lab topology and Level-1 DFD,527e8f2,Original digest verified
+E-S-D3-06,Doc,docs/S/implementation-and-standards.md,873d5a8c632e98f664887916542595b8e50bb87ac1cb8d1fe175d14955a86bb6,Complete,CR10/CR16,Implementation standards mapping and validation summary,527e8f2,Original digest verified
+E-S-D3-07,Doc,docs/S/asset-inventory-a1.csv,42ede5d541edb92ad33f3846a58640166d2650f63b70d35072d06e0f0b0eb479,Complete,CR1,Refined 20-asset inventory,527e8f2,Original digest verified
+E-S-D3-08,Doc,docs/S/attack-trees.md,53babfa742d43bbb387d023c7fcb85ae2d77c0550707ac8a9b1e3279404cba70,Complete,CR3,Refined attack trees with test references,527e8f2,Original digest verified
+E-S-D3-09,Doc,docs/S/build-log.md,9206dfc7ebc611b098d522e7ed01c460409616c1133c31eface11128a14bf854,Complete,CR16,Days 1-4 S build log,527e8f2,Original digest verified
+E-S-D4-01,Log,evidence/S/regression-run.log,a54c0155ad8ceed07c274da17c025775b39003858a70e6ab5c211f4161d45696,Complete,CR12,Sanitized Day 4 regression output (13 S + 9 A tests pass),527e8f2,Original digest verified
+E-S-D4-02,Log,evidence/S/pqc-negotiation-evidence.json,31a153914268a4641b79f49a5c1a03b54c67a156e0d6bc7f56ad263071d832c6,Complete,EX3,Observed X25519MLKEM768 negotiation output,527e8f2,Original digest verified
+E-S-D4-03,Log,evidence/S/expiry-monitor-evidence.txt,e168f11ac796620bd1c332656d62969918d7aeec12d3803081616493652a89bb,Complete,CR7,Observed expiry monitor output for certs and CRLs,527e8f2,Original digest verified
+E-S-D4-04,Register,docs/S/test-register-a7.csv,92cd65e62ac6d9b386a0cddb41b42b04f2a35672292b3a0f9b44fab0bce43f89,Complete,CR12,Consolidated A7 test register and traceability,527e8f2,Recomputed from historical blob. Original field was 55 characters.
+E-S-D4-05,Doc,docs/S/deployment-guide.md,0915dc6d726f97ab29445357441af28e814df623619913cda262497061a9a2e1,Complete,CR16,Verified reproducible deployment instructions (README contribution),527e8f2,Original digest verified
+E-S-D4-06,Appendix,docs/S/sanitized-configs-appendix.md,57b5d6c3eade9fd0b052da7e401dc3dde68f59871d701063ea99df3c54590813,Complete,CR16/EX3,Sanitized TLS/API/PQC configurations appendix,527e8f2,Original digest verified
+E-S-D4-07,Slides,presentation/S/technical-slides.md,f05011d0163a1a89ebbf24742fee7f0da7001b3d405645021ab4e7defd714e34,Complete,CR17,Member S technical presentation slides,527e8f2,Original digest verified
+E-S-D4-08,Notes,presentation/S/viva-walkthrough-notes.md,f2a13a4226b99b7b7b2907b4637024784a0dec1cf3db7ce70a32e63b2063e6aa,Complete,CR17,Technical walkthrough script and viva Q&A,527e8f2,Original digest verified
+E-S-D4-09,Log,docs/S/reflection-and-ai-log.md,0ad0b917776cf36dd9d65770179f7d0ea6192427800806c3306714f55b17ecda,Complete,CR18,A8 resource A9 reflection and Form B AI-use input,527e8f2,Original digest verified

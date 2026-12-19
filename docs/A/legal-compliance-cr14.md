@@ -8,7 +8,7 @@
 ## 1. Applicable Bangladeshi Legal Framework
 
 ### 1.1 Cyber Offences & Unauthorized Access
-- **Cyber Security Ordinance, 2025** (promulgated May 2025, repealing the **Cyber Security Act, 2023**, which had replaced the Digital Security Act, 2018): Refocuses Bangladesh's cybercrime regime on technical offences — unauthorized access to computer systems/networks, illegal data tampering, damage to digital systems, identity fraud, and cyber-enabled impersonation.
+- **Historical baseline only.** The [ICT Division index](https://ictd.gov.bd/pages/laws?page=1&page_size=100) lists the Cyber Protection Act 2026 and a 2026 amendment. Verify the operative Bengali text, section numbers and commencement before relying on the following earlier analysis. **Cyber Security Ordinance, 2025** (promulgated May 2025, repealing the **Cyber Security Act, 2023**, which had replaced the Digital Security Act, 2018): Refocuses Bangladesh's cybercrime regime on technical offences — unauthorized access to computer systems/networks, illegal data tampering, damage to digital systems, identity fraud, and cyber-enabled impersonation.
 - **System Implications for Dhrubotara Diagnostics:**
   - Unauthorized branch uploads (`T-03`), tampering with diagnostic reports (`T-08`), or impersonating an executive to obtain a rogue certificate (`CR13`) constitute actionable technical offences.
   - Maintaining tamper-evident audit logs (`upload_audit_log`, `tls/logs/`, `EX4` issuance transparency log) preserves evidentiary integrity while limiting log contents to sanitized metadata (no private keys or unnecessary PHI).

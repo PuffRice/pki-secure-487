@@ -15,7 +15,7 @@ python3 scripts/setup_lab.py
 bash tls/setup_local_fixtures.sh
 ```
 
-- `setup_local_fixtures.sh` generates ECDSA P-384 Root/Issuing CA fixtures, ECDSA P-256 server/branch certificates, and valid/expired CRLs in `tls/fixtures/` (private keys in `deployment/services/keys/`, both gitignored).
+- `setup_local_fixtures.sh` generates ECDSA P-384 Root/Issuing CA fixtures, ECDSA P-256 server/branch certificates, and valid/expired CRLs in `tls/fixtures/` (private keys in `tls/fixtures/private/`, both gitignored).
 - When R's authoritative PKI is merged, replace `--cert`, `--key`, `--ca`, and `--crl` paths with R's issued certificates and `lifecycle/public/issuing.crl`.
 
 ## 2. Initialize Synthetic Database
@@ -32,7 +32,7 @@ python3 portal/server.py \
   --host 127.0.0.1 --port 8443 --tls --redirect-port 8080 \
   --https-host portal.dhrubotara.test \
   --cert tls/fixtures/server-portal.pem \
-  --key deployment/services/keys/server-portal.key
+  --key tls/fixtures/private/server-portal.key
 ```
 
 ### Upload API (mTLS + Fail-Closed CRL + Branch Identity Mapping)
@@ -40,7 +40,7 @@ python3 portal/server.py \
 python3 upload-api/server.py \
   --host 127.0.0.1 --port 8444 --mtls \
   --cert tls/fixtures/api-upload.pem \
-  --key deployment/services/keys/api-upload.key \
+  --key tls/fixtures/private/api-upload.key \
   --ca tls/fixtures/ca-chain.pem \
   --crl tls/fixtures/issuing.crl.pem
 ```

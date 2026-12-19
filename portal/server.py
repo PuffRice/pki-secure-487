@@ -38,10 +38,10 @@ def verify_report_via_signing_interface(
     db_path: Path,
     signing_dir: Path,
 ) -> tuple[int, dict[str, Any]]:
-    """Verify a report using the database and Member A's documented report-signing interface.
+    """Verify a report using the database and the documented report-signing interface.
 
     Contract (final-task-plan.md D2-A07 / D3-S01):
-    - If `report-signing/verifier.py` (owned by Member A) is present and exposes
+    - If `report-signing/verifier.py` is present and exposes
       `verify_report(report_id, ...)` or `verify_pdf(...)`, invoke it.
     - Otherwise, check the synthetic report record in `database/` and return a
       documented `indeterminate` / scaffold-ready status without modifying A's directory.
@@ -61,8 +61,14 @@ def verify_report_via_signing_interface(
             module = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(module)
             if hasattr(module, "verify_report"):
-                result = module.verify_report(report_id)
-                return 200, {"report_id": report_id, "source": "report-signing", **result}
+                result = module.verify_report(report_id, require_crl=True, require_timestamp=True)
+                payload = {k: result[k] for k in ("signature_status", "reason")}
+                if report:
+                    payload.update(patient_id=report["patient_id"], branch_id=report["branch_id"],
+                                   report_status=report["status"])
+                else:
+                    payload.update(signature_status="indeterminate", reason="No matching stored report")
+                return 200, {"report_id": report_id, "source": "report-signing", **payload}
 
     if report is not None:
         return 200, {
@@ -71,7 +77,7 @@ def verify_report_via_signing_interface(
             "branch_id": report["branch_id"],
             "report_status": report["status"],
             "signature_status": "indeterminate",
-            "reason": "Report found in lab database; awaiting Member A report-signing module integration.",
+            "reason": "Report found in lab database; verification service unavailable.",
         }
 
     return 200, {
@@ -223,7 +229,7 @@ def main() -> int:
     parser.add_argument("--port", type=int, default=8080)
     parser.add_argument("--tls", action="store_true", help="Enable HTTPS with hardened TLS 1.2+/1.3 and HSTS.")
     parser.add_argument("--cert", type=Path, default=REPO_ROOT / "tls" / "fixtures" / "server-portal.pem")
-    parser.add_argument("--key", type=Path, default=REPO_ROOT / "deployment" / "services" / "keys" / "server-portal.key")
+    parser.add_argument("--key", type=Path, default=REPO_ROOT / "tls" / "fixtures" / "private" / "server-portal.key")
     parser.add_argument("--redirect-port", type=int, default=None, help="Optional HTTP port that redirects to HTTPS.")
     parser.add_argument("--https-host", default="portal.dhrubotara.test", help="Target host for HTTP->HTTPS redirects.")
     parser.add_argument("--db", type=Path, default=DEFAULT_DB_PATH)

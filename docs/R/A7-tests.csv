@@ -1,0 +1,15 @@
+ID,Req.,Threat,Test description,Expected result,Observed result,Evidence
+TC01,CR4,Broken trust,Check portal through issuer to pinned fixture root.,Chain accepted,Accepted in rehearsal,E-R-15
+TC02,"CR3, CR4",Untrusted CA,Remove trust anchors from verification.,Reject,"Issuer unavailable, rejected in rehearsal",E-R-15
+TC04,"CR4, CR13",Unapproved issue,Omit the required approval.,Refuse before signing,Request denied in rehearsal,E-R-15
+TC05,CR4,Role misuse,Verify branch certificate for server use.,Reject purpose,OpenSSL rejected the purpose in rehearsal,E-R-15
+TC06,"CR3, CR4",Wrong identity,Submit a portal CSR for API renewal.,Refuse,Subject mismatch rejected in rehearsal,E-R-15
+TC07,CR7,Expired leaf,Verify at day 91 without changing system time.,Reject expired certificate,Expired certificate rejected in rehearsal,E-R-15
+TC08,CR7,Revoked device,Revoke the branch and validate against the new CRL.,Reject revoked serial,Rejected in rehearsal,E-R-15
+TC09,CR7,Stale credential,Renew the API using a new key.,"New serial, old serial revoked",Both checked in rehearsal,E-R-15
+TC10,CR7,Stale or unsigned CRL,Republish and check signature and validity window.,New signed list valid for 15 minutes,Both checks passed in rehearsal,E-R-15
+TC26,CR13,Urgent impersonation,Send an unconfirmed revocation request.,Deny and log without changing state,Automated denial passed. Human role-play pending.,E-R-15
+TC27,EX4,Unlogged issue,Compare approved portal certificate with registry.,Compliant event,Recorded in rehearsal,E-R-15
+TC28,EX4,Excess validity,Audit a disposable signed 91-day portal certificate.,Alert on the policy violation,Lifetime alert recorded in rehearsal,E-R-15
+TC29,EX4,Ledger rewriting,Remove a tail entry and change an earlier record.,Reject both changes with independent pin,Both detected in rehearsal,E-R-15
+TC31,CR9,Key exposure,Inspect fixture state permissions and scan staged files.,"Restrict key and registry, no flagged file",Fixture modes checked. Separate PC backup review pending.,"E-R-15, E-R-18"

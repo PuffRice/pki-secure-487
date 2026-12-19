@@ -24,7 +24,7 @@
 
 | Environment Variable | Default Path | Purpose |
 |---|---|---|
-| `SIGNING_CERT` | `pki/public/report-signer.crt` | Issuing-CA-signed document-signing certificate (from Member R). |
+| `SIGNING_CERT` | `pki/public/document.crt` | Issuing-CA-signed document-signing certificate (from Member R). |
 | `SIGNING_KEY` | `deployment/signing/keys/report-signer.key` | Local `RSA-3072` private key (**never** committed or transferred). |
 | `TRUST_ROOT` | `pki/public/root.crt` | Offline Root CA public certificate (from Member R). |
 | `TRUST_CHAIN` / `CERT_CHAIN` | `pki/public/root.crt` + `pki/public/issuing.crt` | Combined CA chain bundle. |
@@ -58,14 +58,14 @@ python report-signing/generate_report.py --input report.json --output report-sig
 python report-signing/sign_report.py \
   --input report-signing/samples/REP-001.pdf \
   --output report-signing/signed/REP-001.signed.pdf \
-  --cert pki/public/report-signer.crt \
+  --cert pki/public/document.crt \
   --key deployment/signing/keys/report-signer.key \
   --chain pki/public/issuing.crt
 
-# 3. Verify signed PDF against CA chain and CRL (exit codes: 0=valid, 2=invalid, 3=indeterminate)
+# 3. Check CMS only against CA chain and CRL (exit codes: 0=valid, 2=invalid, 3=indeterminate)
 python report-signing/verify_report.py \
   --input report-signing/signed/REP-001.signed.pdf \
-  --ca-file pki/public/ca-chain.crt \
+  --ca-file pki/public/chain.crt \
   --crl lifecycle/public/issuing.crl \
   --require-crl
 ```
@@ -80,8 +80,6 @@ python report-signing/verify_report.py \
 
 ---
 
-## 5. Unresolved / Pending Authoritative PKI Integration
+## 5. Timestamp and release gate
 
-1. **Authoritative Signing Certificate:** Awaiting Member R's issuance of `pki/public/report-signer.crt` from `deployment/signing/report-signer.csr`.
-2. **Authoritative CRL & Day 3 Tests (`TC23`–`TC25`):** Automated tests in `tests/A/test_report_signing.py` pass using an ephemeral local CA/CRL fixture; Member A will repeat `TC23`–`TC25` against R's authoritative PKI and record observed evidence (`E-A-01`–`E-A-03`) during `D3-A01`.
-3. **Timestamping (RFC 3161 TSA):** Lab prototype embeds signing time (`/M`) without an external trusted TSA; rationale and post-expiry caveat are documented in `docs/A/pdf-verification-guide.md`.
+The low-level CLI verifies CMS only. Request an RFC 3161 response from the separate lab TSA after signing. Keep the PDF unchanged. Portal verification requires the response, the document EKU, a trusted chain and current revocation data. See the [operator procedure](../deployment/pki/operations.md) for the authoritative paths, timestamp and acceptance steps. Use a fresh CSR from the actual signing host.

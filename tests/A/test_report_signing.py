@@ -89,7 +89,7 @@ keyUsage = critical, keyCertSign, cRLSign
 [usr_cert]
 basicConstraints = critical, CA:FALSE
 keyUsage = critical, digitalSignature, nonRepudiation
-extendedKeyUsage = emailProtection
+extendedKeyUsage = 1.3.6.1.5.5.7.3.36
 """,
             encoding="utf-8",
         )
@@ -247,6 +247,7 @@ extendedKeyUsage = emailProtection
             ca_file=self.ca_cert,
             crl_file=self.crl_clean,
             require_crl=True,
+            require_timestamp=False,  # CMS-only unit case. Integrated TSA tested under tests/R.
         )
         self.assertEqual(ok_res["status"], "valid", ok_res)
         self.assertEqual(ok_res["signature_status"], "valid")

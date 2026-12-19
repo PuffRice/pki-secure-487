@@ -1,0 +1,8 @@
+Standard,Clause or category,How applied,Gap or conflict,Principles-based resolution
+RFC 5280,"4.2 and 6, path validation",Constrain CA depth and separate client and server purposes.,A trusted branch key could otherwise be mistaken for a server key.,Check the intended purpose as well as the path. TC05 uses a branch leaf as a server.
+RFC 8446,"4, TLS handshake",Prefer TLS 1.3 for portal and uploads.,Older branch clients need a migration window.,Restrict fallback to TLS 1.2 with forward secrecy and AEAD. Upgrade incompatible PCs.
+RFC 9325,"3 and 4, versions and ciphers",Reject obsolete versions and static RSA key exchange.,A local client may reject a suite before contacting the server.,Keep handshake transcripts and a positive control on the final lab. TC13 and TC14 need peer evidence.
+RFC 6797,"6 and 8, HSTS",Serve the policy over HTTPS and redirect HTTP.,The browser has no cached policy on its first visit.,Distribute the HTTPS address directly. Test both response headers and redirects.
+RFC 9336,"3, document signing",Require the dedicated signing EKU on the actual CMS signer.,The original CSR requested email protection and an Adobe identifier.,Reject that request. Use a fresh organizational signing key and verify reader support.
+RFC 3161,"2, time stamping",A separate lab TSA signs an imprint of the final PDF.,Local PDF time is self-asserted. A lab clock has no external assurance.,"Check the detached receipt, chain and revocation. Treat a missing receipt as indeterminate."
+RFC 5280,"5, CRL profile",Signed numbered CRLs last 15 minutes.,Short validity restricts offline operation at rural sites.,Publish every five minutes. Block stale trust and preserve the report for a controlled retry.

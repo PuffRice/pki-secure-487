@@ -251,7 +251,7 @@ def main() -> int:
     parser.add_argument(
         "--cert",
         type=Path,
-        default=Path(os.environ.get("SIGNING_CERT", "pki/public/report-signer.crt")),
+        default=Path(os.environ.get("SIGNING_CERT", "pki/public/document.crt")),
         help="Signing certificate PEM path.",
     )
     parser.add_argument(

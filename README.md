@@ -56,3 +56,24 @@ python3 portal/server.py --host 127.0.0.1 --port 8080
 Open http://127.0.0.1:8080/ inside the lab. See [S’s build log](docs/S/build-log.md)
 for the inventory, stakeholder and attack-tree work. S’s evidence register hashes the
 original README at commit 9fa9d95. Use that revision when checking its first entry.
+
+## Release candidate
+
+Start with the [CA ceremony](deployment/pki/README.md) and [operator runbook](deployment/pki/operations.md).
+Read the [16-section report](docs/final/report.md), [coverage review](docs/final/coverage.md) and [rehearsal results](evidence/R/candidate).
+This candidate is for synthetic lab testing. Authoritative VM commissioning and witnessed acceptance remain open.
+
+For local regression in a clean disposable checkout, install the pinned dependency in a virtual environment and run each suite separately.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r pki/requirements.txt
+python tests/R/rehearse.py
+python -m unittest discover -s tests/A -v
+bash tls/setup_local_fixtures.sh
+python -m unittest discover -s tests/S -v
+python tests/R/scan.py
+```
+
+Never use these temporary fixtures for deployment. Regenerate them before a run if the 15-minute list has expired.

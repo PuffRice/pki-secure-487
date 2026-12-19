@@ -494,7 +494,7 @@ def main() -> int:
     parser.add_argument("--tls", action="store_true", help="Enable HTTPS (TLS 1.2+/1.3 + HSTS).")
     parser.add_argument("--mtls", action="store_true", help="Enable mutual TLS + CRL enforcement.")
     parser.add_argument("--cert", type=Path, default=REPO_ROOT / "tls" / "fixtures" / "api-upload.pem")
-    parser.add_argument("--key", type=Path, default=REPO_ROOT / "deployment" / "services" / "keys" / "api-upload.key")
+    parser.add_argument("--key", type=Path, default=REPO_ROOT / "tls" / "fixtures" / "private" / "api-upload.key")
     parser.add_argument("--ca", type=Path, default=REPO_ROOT / "tls" / "fixtures" / "ca-chain.pem")
     parser.add_argument("--crl", type=Path, default=REPO_ROOT / "tls" / "fixtures" / "issuing.crl.pem")
     parser.add_argument("--security-log", type=Path, default=REPO_ROOT / "tls" / "logs" / "upload-api-security.jsonl")

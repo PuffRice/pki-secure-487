@@ -40,3 +40,7 @@ A documents the chosen invocation and dependencies in `report-signing/`. S suppl
 The verifier consumes the signed PDF, public chain and revocation data. Return a status of `valid`, `invalid` or `indeterminate` with a reason. Only publish verified output. Preserve the original on failure and report the error to the caller. Confirm signer identity, timestamp policy and unavailable revocation behavior during D1-A07.
 
 The existing `pki/requests/` files from S are public Day 1 requests for review. S must generate a separate API request and refresh all identities on the authoritative lab machines. Follow [CSR instructions](../deployment/pki/README.md). A uses an organization signer and a lab timestamp authority. A owns TSA details. S must enforce the 15-minute revocation limit before accepting uploads. Keep the API’s simulated header mode restricted to local scaffolding.
+
+## Candidate integration contract
+
+Use [the operator runbook](../deployment/pki/operations.md) for the current filenames. The approved roles are portal, api, branch01 through branch03, document and tsa. Refresh a 15-minute CRL every five minutes. The signer and TSA use independent keys. The signing host provides a matched REPORT.signed.pdf and REPORT.signed.pdf.tsr. The portal looks up the existing report, checks its signed ID, CMS, CRL and timestamp, and returns the database attribution with the verification result. No portal signing key is needed. Approvals and certificates used by tests are disposable.

@@ -1,21 +1,29 @@
 Asset ID,Asset,Type,Location,Owner,Sensitivity C/I/A,Protection
-A-S-01,Patient portal service,Web service,Head-office lab VM,S,Medium/High/High,HTTPS TLS 1.2+/1.3; HSTS; HTTP->HTTPS 308 redirect; synthetic data
-A-S-02,Portal private key,Cryptographic key,Server key directory,S,High/High/High,Local P-256 key; key directory 0700; private key ignored
-A-S-03,Portal TLS certificate,Public certificate,TLS certificate store,S,Low/High/High,CA-issued certificate; signed chain
-A-S-04,Branch device private key,Cryptographic key,Branch-01 lab VM,S,High/High/High,Local P-256 key; key directory 0700
-A-S-05,Branch client certificate,Public certificate,Branch certificate store,S,Low/High/High,EKU restricted to clientAuth
-A-S-06,Upload API service,Application service,Head-office lab VM,S (after D1 handover),Medium/High/High,mTLS + CRL fail-closed + active branch mapping
-A-S-07,Synthetic patient records,Personal-data fixture,Lab database,A Day 1; S after handover,High/High/Medium,No real identifiers; restricted database
-A-S-08,Upload database,Database,Head-office lab VM,A Day 1; S after handover,High/High/High,Local only; backups sanitized
-A-S-09,Rejected-connection logs,Log data,Lab log directory,S,Medium/High/High,No private keys; reason and timestamp
-A-S-10,Expiry monitoring state,Monitoring data,Lab monitor,S,Low/High/Medium,Local scheduling state
-A-S-11,Issuing CA database,PKI database,Issuing-CA VM,R,High/High/High,Restricted CA operator; protected backup
-A-S-12,Issuing CA private key,Cryptographic key,Issuing-CA VM,R,High/High/High,ECDSA P-384; HSM/TPM target
-A-S-13,Offline root private key,Cryptographic key,Disconnected root VM,R,High/High/High,Offline; access controlled
-A-S-14,CRL revocation data,Revocation data,Internal distribution point,R/S,Low/High/High,CRL signature verification
-A-S-15,Document-signing key,Cryptographic key,Report-signing environment,A,High/High/High,RSA-3072; never in Git
-A-S-16,Generated PDF reports,Reports,Lab report server,A,High/High/High,Cryptographic signature; synthetic content
-A-S-17,Portal source and configuration,Software/Configuration,Git repository,S,Medium/High/High,PR review; secret scanning
-A-S-18,Lab host list and DNS/hosts entries,Configuration,Integration host,S,Medium/Medium/Medium,.test names only
-A-S-19,Upload API private key and TLS cert,Cryptographic key/cert,Server key directory & TLS store,S,High/High/High,Local P-256 key (0600); serverAuth EKU; gitignored
-A-S-20,Hybrid PQC TLS configuration,Configuration,post-quantum/ and tls/,S,Medium/High/Medium,TLS 1.3 X25519MLKEM768 enabled; verified in TC30
+A-S-01,Patient portal service,Web service,Head-office lab VM,IT officers,Medium/High/High,HTTPS TLS 1.2+/1.3; HSTS; HTTP->HTTPS 308 redirect; synthetic data
+A-S-02,Portal private key,Cryptographic key,Server key directory,IT officers,High/High/High,Local P-256 key; key directory 0700; private key ignored
+A-S-03,Portal TLS certificate,Public certificate,TLS certificate store,IT officers,Low/High/High,CA-issued certificate; signed chain
+A-S-04,Branch device private key,Cryptographic key,Branch-01 lab VM,IT officers,High/High/High,Local P-256 key; key directory 0700
+A-S-05,Branch client certificate,Public certificate,Branch certificate store,IT officers,Low/High/High,EKU restricted to clientAuth
+A-S-06,Upload API service,Application service,Head-office lab VM,IT officers,Medium/High/High,mTLS + CRL fail-closed + active branch mapping
+A-S-07,Synthetic patient records,Personal-data fixture,Lab database,Pathologists and IT officers,High/High/Medium,No real identifiers; restricted database
+A-S-08,Upload database,Database,Head-office lab VM,IT officers,High/High/High,Local only; backups sanitized
+A-S-09,Rejected-connection logs,Log data,Lab log directory,IT officers,Medium/High/High,No private keys; reason and timestamp
+A-S-10,Expiry monitoring state,Monitoring data,Lab monitor,IT officers,Low/High/Medium,Local scheduling state
+A-S-11,Issuing CA database,PKI database,Issuing-CA VM,IT officers,High/High/High,Restricted CA operator; protected backup
+A-S-12,Issuing CA private key,Cryptographic key,Issuing-CA VM,IT officers,High/High/High,ECDSA P-384; HSM/TPM target
+A-S-13,Offline root private key,Cryptographic key,Disconnected root VM,IT officers,High/High/High,Offline; access controlled
+A-S-14,CRL revocation data,Revocation data,Internal distribution point,IT officers,Low/High/High,CRL signature verification
+A-S-15,Document-signing key,Cryptographic key,Report-signing environment,IT officers,High/High/High,RSA-3072; never in Git
+A-S-16,Generated PDF reports,Reports,Lab report server,Pathologists and IT officers,High/High/High,Cryptographic signature; synthetic content
+A-S-17,Portal source and configuration,Software/Configuration,Git repository,IT officers,Medium/High/High,PR review; secret scanning
+A-S-18,Lab host list and DNS/hosts entries,Configuration,Integration host,IT officers,Medium/Medium/Medium,.test names only
+A-S-19,Upload API private key and TLS cert,Cryptographic key/cert,Server key directory & TLS store,IT officers,High/High/High,Local P-256 key (0600); serverAuth EKU; gitignored
+A-S-20,Hybrid PQC TLS configuration,Configuration,post-quantum/ and tls/,IT officers,Medium/High/Medium,TLS 1.3 X25519MLKEM768 enabled; verified in TC30
+A-R-21,Offline root certificate,Public certificate,Lab trust store,IT officers,Low/High/High,Independent pin and lab-only distribution
+A-R-22,Issuing CA certificate,Public certificate,Service chain,IT officers,Low/High/High,Root signature and zero subordinate depth
+A-R-23,Organization signing certificate,Public certificate,PDF signer,IT officers,Low/High/High,Document signing only
+A-R-24,TSA key,Private key,TSA role account,IT officers,High/High/High,Separate RSA key and protected serial state
+A-R-25,TSA certificate,Public certificate,Timestamp service,IT officers,Low/High/High,Critical timeStamping only
+A-R-26,Director approval key,Private key,Separate approval account,Managing director,High/High/High,Encrypted Ed25519 keys and verified public pins
+A-R-27,Reviewer pins,Public keys,Issuing VM,IT officers,Low/High/High,Registered callback and restricted enrollment
+A-R-28,Issuance journal and checkpoints,Audit evidence,CA and independent storage,IT officers,Medium/High/High,Restricted read-only events and external checkpoint

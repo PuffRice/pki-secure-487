@@ -8,7 +8,7 @@
 
 ## 1. Organizational Overview
 
-**Dhrubotara Diagnostics** is a multi-branch clinical diagnostic and pathology network operating a central head-office laboratory and regional collection/testing branches across Bangladesh (e.g., Dhaka Head Office, Dhanmondi, Chattogram, Sylhet, and Rajshahi).
+**Dhrubotara Diagnostics** is a multi-branch clinical diagnostic and pathology network operating a central head-office laboratory in Dhaka and three collection branches in and around the city. Two IT officers administer the services. The five synthetic database entries include extra test identities for authorization checks.
 
 The organization processes sensitive patient medical and laboratory data daily:
 - **Collection and regional branches** register patients, collect specimens, perform local or automated analyzer measurements, and transmit structured diagnostic results to the central head-office system.

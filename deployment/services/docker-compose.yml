@@ -7,13 +7,17 @@ services:
       --host 0.0.0.0 --port 8443 --tls --redirect-port 8080
       --https-host portal.dhrubotara.test
       --cert /opt/dhrubotara/tls/fixtures/server-portal.pem
-      --key /opt/dhrubotara/deployment/services/keys/server-portal.key
+      --key /opt/dhrubotara/tls/fixtures/private/server-portal.key
       --db /opt/dhrubotara/database/dhrubotara_lab.db
     volumes:
       - ../../portal:/opt/dhrubotara/portal:ro
-      - ../../tls:/opt/dhrubotara/tls
+      - ../../tls/tls_config.py:/opt/dhrubotara/tls/tls_config.py:ro
+      - ../../tls/fixtures/server-portal.pem:/opt/dhrubotara/tls/fixtures/server-portal.pem:ro
+      - ../../tls/fixtures/private/server-portal.key:/opt/dhrubotara/tls/fixtures/private/server-portal.key:ro
+      - ../../report-signing:/opt/dhrubotara/report-signing:ro
+      - ../../pki/public:/opt/dhrubotara/pki/public:ro
+      - ../../lifecycle/public:/opt/dhrubotara/lifecycle/public:ro
       - ../../database:/opt/dhrubotara/database
-      - ./keys:/opt/dhrubotara/deployment/services/keys:ro
     networks:
       lab_internal:
         aliases:
@@ -29,15 +33,18 @@ services:
       python3 /opt/dhrubotara/upload-api/server.py
       --host 0.0.0.0 --port 8444 --mtls
       --cert /opt/dhrubotara/tls/fixtures/api-upload.pem
-      --key /opt/dhrubotara/deployment/services/keys/api-upload.key
+      --key /opt/dhrubotara/tls/fixtures/private/api-upload.key
       --ca /opt/dhrubotara/tls/fixtures/ca-chain.pem
       --crl /opt/dhrubotara/tls/fixtures/issuing.crl.pem
       --db /opt/dhrubotara/database/dhrubotara_lab.db
     volumes:
       - ../../upload-api:/opt/dhrubotara/upload-api:ro
-      - ../../tls:/opt/dhrubotara/tls
+      - ../../tls/tls_config.py:/opt/dhrubotara/tls/tls_config.py:ro
+      - ../../tls/fixtures/api-upload.pem:/opt/dhrubotara/tls/fixtures/api-upload.pem:ro
+      - ../../tls/fixtures/private/api-upload.key:/opt/dhrubotara/tls/fixtures/private/api-upload.key:ro
+      - ../../tls/fixtures/ca-chain.pem:/opt/dhrubotara/tls/fixtures/ca-chain.pem:ro
+      - ../../tls/fixtures/issuing.crl.pem:/opt/dhrubotara/tls/fixtures/issuing.crl.pem:ro
       - ../../database:/opt/dhrubotara/database
-      - ./keys:/opt/dhrubotara/deployment/services/keys:ro
     networks:
       lab_internal:
         aliases:

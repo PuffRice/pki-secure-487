@@ -249,6 +249,7 @@ def verify_pdf_file(
             str(content_file),
             "-CAfile",
             str(effective_ca_file),
+            "-signer", str(Path(tmpdir) / "actual.crt"),
             "-purpose",
             "any",
             "-out",
@@ -283,6 +284,13 @@ def verify_pdf_file(
                 "signer": signer_meta,
             }
 
+        # Check the verified CMS signer itself, independent of embedded chain ordering.
+        actual = Path(tmpdir) / "actual.crt"
+        eku = subprocess.check_output([openssl, "x509", "-in", str(actual), "-noout",
+                                       "-ext", "extendedKeyUsage"], text=True).splitlines()
+        if (actual.read_bytes().count(b"BEGIN CERTIFICATE") != 1 or len(eku) != 2
+                or eku[1].strip() not in ("1.3.6.1.5.5.7.3.36", "Document Signing", "Document Signing (RFC 9336)")):
+            return {"status":"invalid", "reason":"Document signing EKU required"}
     return {
         "status": "valid",
         "reason": (

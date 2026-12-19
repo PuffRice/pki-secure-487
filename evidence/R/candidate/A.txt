@@ -1,0 +1,21 @@
+test_genuine_signed_pdf_verifies_valid (test_report_signing.ReportSigningTest.test_genuine_signed_pdf_verifies_valid) ... ok
+test_missing_required_crl_returns_indeterminate (test_report_signing.ReportSigningTest.test_missing_required_crl_returns_indeterminate) ... ok
+test_portal_verifier_interface_valid_and_missing (test_report_signing.ReportSigningTest.test_portal_verifier_interface_valid_and_missing) ... ok
+test_revoked_signing_key_flagged_invalid (test_report_signing.ReportSigningTest.test_revoked_signing_key_flagged_invalid) ... ok
+test_tampered_pdf_content_detected_invalid (test_report_signing.ReportSigningTest.test_tampered_pdf_content_detected_invalid) ... ok
+test_trailing_appended_bytes_detected_invalid (test_report_signing.ReportSigningTest.test_trailing_appended_bytes_detected_invalid) ... ok
+test_untrusted_ca_rejected_invalid (test_report_signing.ReportSigningTest.test_untrusted_ca_rejected_invalid) ... ok
+test_client_supplied_branch_identity_rejected_400 (test_upload_api.UploadAPITest.test_client_supplied_branch_identity_rejected_400) ... ok
+test_duplicate_report_id_rejected_409 (test_upload_api.UploadAPITest.test_duplicate_report_id_rejected_409) ... ok
+test_health_endpoint (test_upload_api.UploadAPITest.test_health_endpoint) ... ok
+test_invalid_payloads_rejected_400 (test_upload_api.UploadAPITest.test_invalid_payloads_rejected_400) ... ok
+test_missing_branch_identity_rejected_and_not_stored (test_upload_api.UploadAPITest.test_missing_branch_identity_rejected_and_not_stored) ... ok
+test_seeded_synthetic_records_retrievable (test_upload_api.UploadAPITest.test_seeded_synthetic_records_retrievable) ... ok
+test_suspended_branch_rejected_403_and_not_stored (test_upload_api.UploadAPITest.test_suspended_branch_rejected_403_and_not_stored) ... ok
+test_unknown_branch_rejected_403_and_not_stored (test_upload_api.UploadAPITest.test_unknown_branch_rejected_403_and_not_stored) ... ok
+test_valid_upload_accepted_and_mapped_by_cert_cn (test_upload_api.UploadAPITest.test_valid_upload_accepted_and_mapped_by_cert_cn) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 12.178s
+
+OK

@@ -44,8 +44,8 @@ flowchart TD
 
 | Control Layer | Control Mechanism | Implementation Owner | Verification Test |
 |---|---|---|---|
-| **Preventive (Process)** | **No emergency chat/phone bypass:** Sensitive CSRs (`serverAuth`, `documentSigning`, `Issuing CA`) require pre-registered out-of-band verification (signed ticket / callback to known directory number, never a caller-provided number) and dual-person sign-off. | R (`approval-workflow/`) | **TC26** (Urgent unverified impersonation request rejected & alerted) |
-| **Preventive (Technical)** | **Approval-gated issuance & strict profiles:** Issuing CA script refuses any CSR lacking a valid approval record (`TC04`) and enforces strict KU/EKU separation (`TC05`, `TC06`). | R (`pki/`, `lifecycle/`) | **TC04, TC05, TC06** |
+| **Preventive (Process)** | The IT officer calls a registered contact. The managing director confirms sensitive actions with a separate approval key. A voice or chat message alone grants no authority. | R | TC26 |
+| **Preventive (Technical)** | Routine actions use the IT officer’s explicit decision. Sensitive actions also require the director’s signed approval. The CA key stays with IT. Unknown roles and identities are refused. | R | TC04, TC26 |
 | **Detective (Transparency)** | **Append-only issuance log + policy validator (`EX4`):** Every issued certificate is logged and checked against allowed domains/EKUs/approvals; any out-of-policy issuance triggers an alert. | R (`transparency/`) | **TC27, TC28, TC29** |
 | **Corrective (Response)** | **Compromise & rapid revocation playbook:** Immediate revocation + emergency CRL publication (≤ 15 min target) + fail-closed CRL check on Upload API and PDF Verifier. | R (`D2-R09`) + S + A | **TC08, TC20, TC25** |
 
