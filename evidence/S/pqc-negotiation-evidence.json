@@ -1,0 +1,19 @@
+{
+  "assessment": {
+    "python_version": "3.15.0",
+    "python_ssl_openssl_version": "OpenSSL 4.0.3 29 Sep 2026",
+    "openssl_cli_version": "OpenSSL 4.0.3 29 Sep 2026 (Library: OpenSSL 4.0.3 29 Sep 2026)",
+    "ml_kem_768_available": true,
+    "x25519mlkem768_available": true,
+    "python_set_ecdh_curve_supports_hybrid": false,
+    "python_set_ecdh_curve_error": "unknown elliptic curve name 'X25519MLKEM768'"
+  },
+  "negotiation_test": {
+    "requested_group": "X25519MLKEM768",
+    "negotiated_group": "X25519MLKEM768",
+    "protocol_version": "TLSv1.3",
+    "ciphersuite": "TLS_AES_256_GCM_SHA384",
+    "returncode": 0,
+    "hybrid_negotiated": true
+  }
+}

@@ -62,4 +62,9 @@ flowchart TD
 **Controls:** RSA-3072 or approved signing profile, tamper-evident verification, revocation, protected
 distribution and explicit verification instructions.
 
-**Test:** Genuine, modified and revoked-key report tests.
+**Test:** Genuine, modified and revoked-key report tests (TC23–TC25; portal integration verified in TC32).
+
+## Refinement Notes (D3-S11)
+
+- **AT-S-01:** Portal and Upload API enforce TLS 1.2+/1.3, `serverAuth`/`clientAuth` EKU separation, hostname verification (TC03), and fail-closed CRL checking (TC20, TC22).
+- **AT-S-02:** Portal verification (`POST /verify`, `GET /api/reports/<id>`) integrates with `database/` and Member A's `report-signing/verifier.py` interface, returning `indeterminate` when signing module is absent rather than claiming `valid`.

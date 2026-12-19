@@ -1,13 +1,49 @@
 services:
   portal:
     image: python:3.15-slim
-    command: python3 /opt/dhrubotara/portal/server.py --host 0.0.0.0 --port 8080
+    hostname: portal.dhrubotara.test
+    command: >
+      python3 /opt/dhrubotara/portal/server.py
+      --host 0.0.0.0 --port 8443 --tls --redirect-port 8080
+      --https-host portal.dhrubotara.test
+      --cert /opt/dhrubotara/tls/fixtures/server-portal.pem
+      --key /opt/dhrubotara/deployment/services/keys/server-portal.key
+      --db /opt/dhrubotara/database/dhrubotara_lab.db
     volumes:
       - ../../portal:/opt/dhrubotara/portal:ro
+      - ../../tls:/opt/dhrubotara/tls
+      - ../../database:/opt/dhrubotara/database
+      - ./keys:/opt/dhrubotara/deployment/services/keys:ro
     networks:
       lab_internal:
+        aliases:
+          - portal.dhrubotara.test
     ports:
       - "127.0.0.1:8080:8080"
+      - "127.0.0.1:8443:8443"
+
+  upload-api:
+    image: python:3.15-slim
+    hostname: api.dhrubotara.test
+    command: >
+      python3 /opt/dhrubotara/upload-api/server.py
+      --host 0.0.0.0 --port 8444 --mtls
+      --cert /opt/dhrubotara/tls/fixtures/api-upload.pem
+      --key /opt/dhrubotara/deployment/services/keys/api-upload.key
+      --ca /opt/dhrubotara/tls/fixtures/ca-chain.pem
+      --crl /opt/dhrubotara/tls/fixtures/issuing.crl.pem
+      --db /opt/dhrubotara/database/dhrubotara_lab.db
+    volumes:
+      - ../../upload-api:/opt/dhrubotara/upload-api:ro
+      - ../../tls:/opt/dhrubotara/tls
+      - ../../database:/opt/dhrubotara/database
+      - ./keys:/opt/dhrubotara/deployment/services/keys:ro
+    networks:
+      lab_internal:
+        aliases:
+          - api.dhrubotara.test
+    ports:
+      - "127.0.0.1:8444:8444"
 
   lab-client:
     image: alpine:3.22

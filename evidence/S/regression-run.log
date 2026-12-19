@@ -1,0 +1,34 @@
+test_health_is_synthetic_lab (test_portal.PortalTest.test_health_is_synthetic_lab) ... ok
+test_portal_page_renders (test_portal.PortalTest.test_portal_page_renders) ... ok
+test_report_verification_scaffold_accepts_synthetic_id (test_portal.PortalTest.test_report_verification_scaffold_accepts_synthetic_id) ... ok
+test_tc03_hostname_mismatch_rejected (test_secure_communication.SecureCommunicationTests.test_tc03_hostname_mismatch_rejected) ... ok
+test_tc11_expiry_monitoring_warnings (test_secure_communication.SecureCommunicationTests.test_tc11_expiry_monitoring_warnings) ... ok
+test_tc12_valid_https_portal_and_hsts (test_secure_communication.SecureCommunicationTests.test_tc12_valid_https_portal_and_hsts) ... ok
+test_tc13_legacy_tls_rejected (test_secure_communication.SecureCommunicationTests.test_tc13_legacy_tls_rejected) ... ok
+test_tc14_weak_cipher_rejected (test_secure_communication.SecureCommunicationTests.test_tc14_weak_cipher_rejected) ... ok
+test_tc15_http_redirects_to_https (test_secure_communication.SecureCommunicationTests.test_tc15_http_redirects_to_https) ... ok
+test_tc16_tc32_valid_mtls_upload_and_e2e_portal_lookup (test_secure_communication.SecureCommunicationTests.test_tc16_tc32_valid_mtls_upload_and_e2e_portal_lookup) ... ok
+test_tc17_to_tc21_mtls_rejections_not_stored_and_logged (test_secure_communication.SecureCommunicationTests.test_tc17_to_tc21_mtls_rejections_not_stored_and_logged) ... ok
+test_tc22_fail_closed_on_expired_or_missing_crl (test_secure_communication.SecureCommunicationTests.test_tc22_fail_closed_on_expired_or_missing_crl) ... ok
+test_tc30_hybrid_pqc_x25519mlkem768_negotiation (test_secure_communication.SecureCommunicationTests.test_tc30_hybrid_pqc_x25519mlkem768_negotiation) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.593s
+
+OK
+127.0.0.1 - "GET /health HTTP/1.1" 200 -
+127.0.0.1 - "GET /api/reports/REP-E2E-201 HTTP/1.1" 200 -
+test_client_supplied_branch_identity_rejected_400 (test_upload_api.UploadAPITest.test_client_supplied_branch_identity_rejected_400) ... ok
+test_duplicate_report_id_rejected_409 (test_upload_api.UploadAPITest.test_duplicate_report_id_rejected_409) ... ok
+test_health_endpoint (test_upload_api.UploadAPITest.test_health_endpoint) ... ok
+test_invalid_payloads_rejected_400 (test_upload_api.UploadAPITest.test_invalid_payloads_rejected_400) ... ok
+test_missing_branch_identity_rejected_and_not_stored (test_upload_api.UploadAPITest.test_missing_branch_identity_rejected_and_not_stored) ... ok
+test_seeded_synthetic_records_retrievable (test_upload_api.UploadAPITest.test_seeded_synthetic_records_retrievable) ... ok
+test_suspended_branch_rejected_403_and_not_stored (test_upload_api.UploadAPITest.test_suspended_branch_rejected_403_and_not_stored) ... ok
+test_unknown_branch_rejected_403_and_not_stored (test_upload_api.UploadAPITest.test_unknown_branch_rejected_403_and_not_stored) ... ok
+test_valid_upload_accepted_and_mapped_by_cert_cn (test_upload_api.UploadAPITest.test_valid_upload_accepted_and_mapped_by_cert_cn) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 5.830s
+
+OK
