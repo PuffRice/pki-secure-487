@@ -1,5 +1,7 @@
 # Offline root and issuer ceremony
 
+[Hyper-V, CachyOS and Tailscale deployment and acceptance tests](../../DEPLOYMENT.md)
+
 Use the separate integration PC. The files in `evidence/R/rehearsal/` are disposable public examples. Never install them. The real trust directory `pki/public/` is created only after the ceremony.
 
 ## Prepare the lab

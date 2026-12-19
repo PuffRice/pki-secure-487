@@ -1,5 +1,7 @@
 # Dhrubotara Diagnostics
 
+[Hyper-V, CachyOS and Tailscale deployment and acceptance tests](DEPLOYMENT.md)
+
 CSE487 lab for PKI, branch uploads, patient access and signed reports. This initial scaffold defines where to work and how to integrate. See the [task plan](final-task-plan.md) for milestones and test assignments.
 
 ## Where to work

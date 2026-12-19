@@ -1,5 +1,7 @@
 # Integration PC runbook
 
+[Hyper-V, CachyOS and Tailscale deployment and acceptance tests](../../DEPLOYMENT.md)
+
 The demonstration uses synthetic records on an internal or host-only network. Never bridge the lab, import a root onto the host, transfer private keys between roles, or use the disposable rehearsal chain. Keep UTC clocks aligned. Take clean snapshots before initialization. Commands assume a Linux checkout at ~/project, Python 3.12 or newer, OpenSSL 3 or 4 and a private role account. Run commands at the repository root.
 
 ## Setup and custody
