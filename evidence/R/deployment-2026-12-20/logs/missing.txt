@@ -1,0 +1,6 @@
+2026-12-20T08:09:28.705744+00:00
+GET https://api.dhrubotara.test:8444/health
+curl: (56) OpenSSL SSL_read: OpenSSL/4.1.1: error:0A00045C:SSL routines::tlsv13 alert certificate required, errno 0
+
+HTTP 000
+curl exit: 56

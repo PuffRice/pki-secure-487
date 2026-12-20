@@ -1,0 +1,14 @@
+ID,Requirement,Threat and procedure,Expected,Observed,Environment,A7 mapping,Evidence
+D01,CR6,Upload REP-102 with the registered branch certificate,201 and certificate-derived identity,"201 Created, accepted. REP-101 readback identified branch-01.",Live,"TC16, TC32","E-D01a, E-D01b, E-D01c, E-D01d, E-D01e, E-D01f"
+D02,CR6,Call /health without a client certificate,TLS refusal,TLS certificate required. No HTTP response.,Live,TC17,"E-D02a, E-D02b"
+D03,CR6,Call /health using a disposable CA client,TLS refusal,TLS unknown CA. No HTTP response.,Live,TC18,"E-D03a, E-D03b"
+D04,"CR6, CR7",Revoke the temporary branch credential and retry,No authenticated connection,Handshake failed after revocation. The live branch retained its certificate.,Disposable,"TC08, TC20, TC32",E-D04a
+D05,CR6,Replay REP-101,Reject duplicate,HTTP 409. Readback stayed identical.,Live,CR6 replay,"E-D05a, E-D05b"
+D06,CR6,Submit branch-02 as branch-01,Reject client identity field,HTTP 400. The API derives identity from mTLS.,Live,CR6 attribution,"E-D06a, E-D06b"
+D07,CR7,Use expired and missing CRLs,Fail closed,Both handshakes failed. The live timer separately refreshed the signed list.,Disposable,"TC10, TC22","E-D07a, E-D07b"
+D08,CR8,"Sign REP-101, timestamp it and query the portal",Valid after all checks,"Signature, chain, CRL and timestamp verified. Portal returned valid.",Live,"TC23, TC32","E-D08a, E-D08b, E-D08c"
+D09,CR8,Change 13.4 to 13.5 in a PDF copy,Invalid signature,Invalid. Published original still valid.,VM copy,TC24,"E-D09a, E-D09b, E-D09c"
+D10,CR8,Omit the detached timestamp from a copy,Withhold valid status,Indeterminate. Restoring the receipt returned valid.,VM copy,"TC23, TC32","E-D10a, E-D09b, E-D09c"
+D11,CR13,Request issuance without required approval,Deny issuance,Missing approval and operator-only document approval were refused.,Disposable,"TC04, TC26",E-D11a
+D12,EX4,Delete the log tail and alter an earlier entry,Detect both changes,Checkpoint and journal checks detected both changes.,Disposable,TC29,E-D12a
+D13,"CR4, CR9",Inspect Hyper-V adapter count and power state,Off and zero adapters,"Initially one disconnected adapter. Removed it and confirmed Off, 0.",Hyper-V,Root isolation,"E-D13a, E-D13b, E-D13c, E-D13d"

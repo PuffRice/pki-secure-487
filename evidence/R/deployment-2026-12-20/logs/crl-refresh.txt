@@ -1,0 +1,8 @@
+Created symlink '/home/dhruboit1/.config/systemd/user/timers.target.wants/dhrubotara-crl.timer' → '/home/dhruboit1/.config/systemd/user/dhrubotara-crl.timer'.
+Sun 2026-12-20 08:06:00 UTC  59s Sun 2026-12-20 08:04:52 UTC 7s ago dhrubotara-crl.timer dhrubotara-crl.service
+Linger=yes
+nextUpdate=Dec 20 08:17:48 2026 GMT
+Result=success
+ExecMainStartTimestamp=Sun 2026-12-20 08:06:01 UTC
+ExecMainStatus=0
+Automatic refresh succeeded

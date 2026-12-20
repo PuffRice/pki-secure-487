@@ -1,0 +1,5 @@
+PS C:\Users\rashi\Documents\pki-secure-487> Get-VMNetworkAdapter -VMName PKI-ROOT
+
+Name            IsManagementOs VMName   SwitchName MacAddress   Status IPAddresses
+----            -------------- ------   ---------- ----------   ------ -----------
+Network Adapter False          PKI-ROOT            00155D1FE802        {}

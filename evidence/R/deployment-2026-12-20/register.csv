@@ -1,0 +1,38 @@
+Evidence ID,Path,SHA-256,Coverage
+E-D01a,screenshots/01-upload-REP-102.png,29decb110ee65c52d66377c32c0b80733392077c1f7260dc63b6c35970478375,"TC16, TC32"
+E-D01b,logs/before.txt,dbdcc80b6c6800409018392af4d10550ad9e102e60a22884596f7d1cb11f9d64,"TC16, TC32"
+E-D01c,logs/after.txt,3648472fd919849c1ca86b4ed3361f177dbaa5157e642aa15aa1709aee66a145,"TC16, TC32"
+E-D01d,screenshots/14-readback.png,fff9a9d726193e1c6f6ae4d053e832c0e2fc503dff459f1a6e9de5b5144bfac2,"TC16, TC32"
+E-D02a,screenshots/02-missing-client.png,81030b8221c43890432f7596cba30b64d225481a01d9c2725b3a6c1a92d3e676,TC17
+E-D02b,logs/missing.txt,576c90dca9fdd1fc9753875918f24a6de37a9aca16e1534b2375661998cdf149,TC17
+E-D03a,screenshots/03-untrusted-client.png,346e69af8ffd23c7480c02947e2b2886a75fc7cbc925edc697527c8935d4364f,TC18
+E-D03b,logs/untrusted.txt,5ba2da6730d0059fee92ceb86f4af42721a9dae42a1d9662ef38218ce7bbdd97,TC18
+E-D04a,screenshots/04-revoked-client.png,de23212063e7c7216da55c72b7a6d3dc243e81fd51140fbd0b58f3af3366e2d7,"TC08, TC20, TC32"
+E-D05a,screenshots/05-duplicate.png,920c5f38896d666af2067066909261439ba6284f9a0822c038c2a82ac6a6305c,CR6 replay
+E-D05b,logs/duplicate.txt,195533fb54ea7a167e79b89f9123309d994aa776279761e9e9c8d1c20840114e,CR6 replay
+E-D06a,screenshots/06-branch-field.png,6d6c591644af12d6eef801fc48309e678cadf4354ea46d7aa6d03d04a2f7ccb3,CR6 attribution
+E-D06b,logs/identity.txt,db4409cc8b872c00d9a0a62f6eae00c041aa18120cc47c5ea4845984084c998e,CR6 attribution
+E-D07a,screenshots/07-stale-crl.png,e6c565c6aaffa19bc6b5119950906ecf560c64d27c67f714b66fc77bb434ed42,"TC10, TC22"
+E-D07b,logs/crl-refresh.txt,b8df2c4c7225bf8e9ea057c5868fca19488cb36c52cf7aff1be748ae0d069404,"TC10, TC22"
+E-D08a,screenshots/08-signing-REP-101.png,f39d553d2742524d0a9d907d10ed4fc08153ed74ecd2ea37874b79e96976b582,"TC23, TC32"
+E-D08b,screenshots/08-verified-REP-101.png,cf010f6de2c7c88e21641ab453785fccfa7b1d35d58a6c688685271bf42fb369,"TC23, TC32"
+E-D08c,screenshots/08-portal-REP-101.png,6cd1618ee7d58e186fcac9aa3ff62f72502daf13ccd1326cc1d6320bcc44f218,"TC23, TC32"
+E-D09a,screenshots/09-modified-pdf.png,cd6b66971291c80c4db2db6ba1ec1e13aabbd5920a02f089854f6d8abb000ec8,TC24
+E-D09b,screenshots/15-portal-copies.png,f14348622dd927685d3a18e1b3321e49329a57c3f7adbac73eb915a1bebabda8,TC24
+E-D09c,logs/portal.txt,40e697380e14160b5a5e77c60e3499dbb24a776dcc5c2529d19e4fa3e3d92d63,TC24
+E-D10a,screenshots/10-missing-timestamp.png,87f6ebfa9a8867d6af4c09cc003ffb0ab44fd0bac6bf86f8ffc7473e8a529e55,"TC23, TC32"
+E-D11a,screenshots/11-authorization.png,68275d14ae25ed9672ff039be15bf30df38267294f6bc473a8db0afd9380134b,"TC04, TC26"
+E-D12a,screenshots/12-transparency.png,eefec571cbf4aec0c25e8ebadf3a2668b0afa06b409cd8bbd62b07a9b314fdc5,TC29
+E-D13a,screenshots/13-root.png,efaa5b34b30985ab959085dc8e663435a498591d4171bc4adb44959ab7b02fa3,Root isolation
+E-D13b,logs/root.txt,2080b14d477ec9db58bd0a1364bbdc05ab78b5936b8949b12c3eed52468fd1ec,Root isolation
+E-D13c,screenshots/13-root-retest.png,116ca606b9d76568732beb6f7818404e72bbf63d2feb2450a1ac33edd1a289de,Root isolation
+E-D13d,logs/root-retest.txt,c0dc2bd0c88ad75c3397567fb3a7cd379771b1f62592d89d8dd41ddbd950310d,Root isolation
+E-D14a,screenshots/suite-A.png,9cc9d1e98ea478889abae9b0a3611237045653a141ebf259b3a2a07dd4d9961b,A
+E-D14b,logs/A.txt,c0a75fe035047e27d70e7fb72af19f67b6c98311d9389338785dd9cd010fc000,A
+E-D15a,screenshots/suite-R.png,153a72ee76fac90bb77320b408b68be93da079d307554c9257a70c228adf966f,R
+E-D15b,logs/R.txt,2c0e92af15f56cace9fda3c877c896905cfc6087b3b7746e419416b692aca0b2,R
+E-D16a,screenshots/suite-S.png,3eed23ca9174a90b6a3cdfe5ce892c32e9d9925ec931d9fd05dbbacc669116a4,S
+E-D16b,logs/S.txt,709319db9e1084fb5322f4a3dbe8866520e60ca95ebca76d05ec41276a739dc4,S
+E-D17a,certificates.csv,8de9255ab1e7e5b504a36e24c3131ca990b1938f5595c2dbe1c92de8e7f5f8ae,Certificate inventory
+E-D01e,screenshots/retrieve-report-proof.png,2e13fa4f294033c500fb53233126af2fa17ec8aeb3f10b394e8d51f84c18b55a,TC16
+E-D01f,screenshots/tls-evidence.png,58cf428aaba2924a1faa898690877bb62bf0561abc0635a2ce704ba3f9948567,TC30

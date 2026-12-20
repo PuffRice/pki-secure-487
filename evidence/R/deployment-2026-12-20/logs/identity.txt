@@ -1,0 +1,7 @@
+2026-12-20T08:09:28.917523+00:00
+POST https://api.dhrubotara.test:8444/v1/uploads
+{"report_id": "REP-101", "patient_id": "SYN-001", "results": [{"test": "Hemoglobin", "value": "13.4", "unit": "g/dL"}, {"test": "WBC Count", "value": "7.1", "unit": "x10^9/L"}], "branch_id": "branch-02"}
+{"error": "Client-supplied branch identity is forbidden (branch_id); branch is derived from mTLS certificate."}
+
+HTTP 400
+curl exit: 0

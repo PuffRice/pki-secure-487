@@ -1,0 +1,7 @@
+2026-12-20T08:09:28.847526+00:00
+POST https://api.dhrubotara.test:8444/v1/uploads
+{"report_id": "REP-101", "patient_id": "SYN-001", "results": [{"test": "Hemoglobin", "value": "13.4", "unit": "g/dL"}, {"test": "WBC Count", "value": "7.1", "unit": "x10^9/L"}]}
+{"error": "Report 'REP-101' already exists."}
+
+HTTP 409
+curl exit: 0

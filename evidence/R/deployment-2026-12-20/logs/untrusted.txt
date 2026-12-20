@@ -1,0 +1,6 @@
+2026-12-20T08:09:28.777880+00:00
+GET https://api.dhrubotara.test:8444/health
+curl: (56) OpenSSL SSL_read: OpenSSL/4.1.1: error:0A000418:SSL routines::tlsv1 alert unknown ca, errno 0
+
+HTTP 000
+curl exit: 56

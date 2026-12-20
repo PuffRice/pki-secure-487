@@ -1,0 +1,10 @@
+Sun Dec 20 08:11:14 AM UTC 2026
+pki-services
+active
+crlNumber=0x1A
+nextUpdate=Dec 20 08:22:49 2026 GMT
+Published PDF SHA-256 b01676eb0c26d63e0db9f716afccfbb377c9dfc1e8366208ba612653f04f6858
+No receipt: indeterminate Lab timestamp missing or invalid
+Complete copy: valid PDF signature is intact, covers the full document, and chains to the trusted CA with CRL revocation check passed. Lab timestamp verified.
+Changed value 13.4 to 13.5: invalid Cryptographic signature verification failed: PDF content has been tampered with or signature is corrupted.
+{"report_id": "REP-101", "source": "report-signing", "signature_status": "valid", "reason": "PDF signature is intact, covers the full document, and chains to the trusted CA with CRL revocation check passed. Lab timestamp verified.", "patient_id": "SYN-001", "branch_id": "branch-01", "report_status": "accepted"}

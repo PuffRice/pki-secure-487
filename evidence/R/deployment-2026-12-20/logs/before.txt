@@ -1,0 +1,6 @@
+2026-12-20T08:09:28.656347+00:00
+GET https://api.dhrubotara.test:8444/v1/uploads/REP-101
+{"report_id": "REP-101", "patient_id": "SYN-001", "branch_id": "branch-01", "status": "accepted", "uploaded_at": "2026-12-20T07:44:50Z", "results": [{"test": "Hemoglobin", "value": "13.4", "unit": "g/dL"}, {"test": "WBC Count", "value": "7.1", "unit": "x10^9/L"}]}
+
+HTTP 200
+curl exit: 0

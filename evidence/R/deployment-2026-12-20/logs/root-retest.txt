@@ -1,0 +1,6 @@
+PS C:\Users\rashi\Documents\pki-secure-487> Remove-VMNetworkAdapter -VMName PKI-ROOT -Name "Network Adapter"
+PS C:\Users\rashi\Documents\pki-secure-487> Get-VM -Name PKI-ROOT | Select-Object Name, State, @{Name="AdapterCount";Expression={@(Get-VMNetworkAdapter -VM $_ -ErrorAction Stop).Count}}
+
+Name     State AdapterCount
+----     ----- ------------
+PKI-ROOT   Off            0
